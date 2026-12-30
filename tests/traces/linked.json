@@ -33,11 +33,11 @@
     }
    ],
    "heap": {},
+   "ran": 1,
    "changed": {
     "f1.Node": []
    },
    "explain": "Line 1 makes the class Node. No Node object exists yet.",
-   "ran": 1,
    "ask": "call"
   },
   {
@@ -72,13 +72,13 @@
      "fields": []
     }
    },
+   "ran": 6,
    "changed": {
     "f2.self": [],
     "f2.value": [],
     "o1": []
    },
-   "explain": "Line 6 makes a new Node object. __init__ runs to set it up, with value = 10.",
-   "ran": 6
+   "explain": "Line 6 makes a new Node object. __init__ runs to set it up, with value = 10."
   },
   {
    "event": "line",
@@ -117,11 +117,11 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {
     "o1.value": []
    },
-   "explain": "10 is saved in self.value.",
-   "ran": 3
+   "explain": "10 is saved in self.value."
   },
   {
    "event": "return",
@@ -165,11 +165,11 @@
      ]
     }
    },
+   "ran": 4,
    "changed": {
     "o1.next": []
    },
-   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 6 goes on.",
-   "ran": 4
+   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 6 goes on."
   },
   {
    "event": "line",
@@ -204,11 +204,11 @@
      ]
     }
    },
+   "ran": 6,
    "changed": {
     "f1.head": []
    },
    "explain": "The new Node is ready. head points to it.",
-   "ran": 6,
    "ask": "call"
   },
   {
@@ -259,13 +259,13 @@
      "fields": []
     }
    },
+   "ran": 7,
    "changed": {
     "f3.self": [],
     "f3.value": [],
     "o2": []
    },
-   "explain": "Line 7 makes a new Node object. __init__ runs to set it up, with value = 20.",
-   "ran": 7
+   "explain": "Line 7 makes a new Node object. __init__ runs to set it up, with value = 20."
   },
   {
    "event": "line",
@@ -320,11 +320,11 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {
     "o2.value": []
    },
-   "explain": "20 is saved in self.value.",
-   "ran": 3
+   "explain": "20 is saved in self.value."
   },
   {
    "event": "return",
@@ -384,11 +384,11 @@
      ]
     }
    },
+   "ran": 4,
    "changed": {
     "o2.next": []
    },
-   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 7 goes on.",
-   "ran": 4
+   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 7 goes on."
   },
   {
    "event": "line",
@@ -438,13 +438,13 @@
      ]
     }
    },
+   "ran": 7,
    "changed": {
     "o1.next": [
      null
     ]
    },
    "explain": "The new Node is ready. head.next points to it.",
-   "ran": 7,
    "ask": "call"
   },
   {
@@ -510,13 +510,13 @@
      ]
     }
    },
+   "ran": 8,
    "changed": {
     "f4.self": [],
     "f4.value": [],
     "o3": []
    },
-   "explain": "Line 8 makes a new Node object. __init__ runs to set it up, with value = 30.",
-   "ran": 8
+   "explain": "Line 8 makes a new Node object. __init__ runs to set it up, with value = 30."
   },
   {
    "event": "line",
@@ -586,11 +586,11 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {
     "o3.value": []
    },
-   "explain": "30 is saved in self.value.",
-   "ran": 3
+   "explain": "30 is saved in self.value."
   },
   {
    "event": "return",
@@ -665,11 +665,11 @@
      ]
     }
    },
+   "ran": 4,
    "changed": {
     "o3.next": []
    },
-   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 8 goes on.",
-   "ran": 4
+   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 8 goes on."
   },
   {
    "event": "line",
@@ -734,13 +734,13 @@
      ]
     }
    },
+   "ran": 8,
    "changed": {
     "o2.next": [
      null
     ]
    },
-   "explain": "The new Node is ready. head.next.next points to it.",
-   "ran": 8
+   "explain": "The new Node is ready. head.next.next points to it."
   },
   {
    "event": "line",
@@ -808,11 +808,11 @@
      ]
     }
    },
+   "ran": 10,
    "changed": {
     "f1.cur": []
    },
    "explain": "Line 10 does not make a copy. Now cur and head point to the same Node.",
-   "ran": 10,
    "ask": "loop"
   },
   {
@@ -881,9 +881,9 @@
      ]
     }
    },
+   "ran": 11,
    "changed": {},
-   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs.",
-   "ran": 11
+   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs."
   },
   {
    "event": "line",
@@ -951,9 +951,9 @@
      ]
     }
    },
+   "ran": 12,
    "changed": {},
-   "explain": "print writes 10 to the output.",
-   "ran": 12
+   "explain": "print writes 10 to the output."
   },
   {
    "event": "line",
@@ -1021,6 +1021,7 @@
      ]
     }
    },
+   "ran": 13,
    "changed": {
     "f1.cur": [
      {
@@ -1029,7 +1030,6 @@
     ]
    },
    "explain": "cur moves to the Node that cur.next pointed to.",
-   "ran": 13,
    "ask": "loop"
   },
   {
@@ -1098,9 +1098,9 @@
      ]
     }
    },
+   "ran": 11,
    "changed": {},
-   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs.",
-   "ran": 11
+   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs."
   },
   {
    "event": "line",
@@ -1168,9 +1168,9 @@
      ]
     }
    },
+   "ran": 12,
    "changed": {},
-   "explain": "print writes 20 to the output.",
-   "ran": 12
+   "explain": "print writes 20 to the output."
   },
   {
    "event": "line",
@@ -1238,6 +1238,7 @@
      ]
     }
    },
+   "ran": 13,
    "changed": {
     "f1.cur": [
      {
@@ -1246,7 +1247,6 @@
     ]
    },
    "explain": "cur moves to the Node that cur.next pointed to.",
-   "ran": 13,
    "ask": "loop"
   },
   {
@@ -1315,9 +1315,9 @@
      ]
     }
    },
+   "ran": 11,
    "changed": {},
-   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs.",
-   "ran": 11
+   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs."
   },
   {
    "event": "line",
@@ -1385,9 +1385,9 @@
      ]
     }
    },
+   "ran": 12,
    "changed": {},
-   "explain": "print writes 30 to the output.",
-   "ran": 12
+   "explain": "print writes 30 to the output."
   },
   {
    "event": "line",
@@ -1453,6 +1453,7 @@
      ]
     }
    },
+   "ran": 13,
    "changed": {
     "f1.cur": [
      {
@@ -1461,7 +1462,6 @@
     ]
    },
    "explain": "cur.next was None, so now cur is None.",
-   "ran": 13,
    "ask": "loop"
   },
   {
@@ -1528,9 +1528,9 @@
      ]
     }
    },
+   "ran": 11,
    "changed": {},
-   "explain": "cur is None, so `cur is not None` is False. The loop ends.",
-   "ran": 11
+   "explain": "cur is None, so `cur is not None` is False. The loop ends."
   }
  ],
  "output": [

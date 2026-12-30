@@ -41,12 +41,12 @@
      ]
     }
    },
+   "ran": 1,
    "changed": {
     "f1.a": [],
     "o1": []
    },
-   "explain": "Line 1 makes a new list, [1, 2]. The name a points to it.",
-   "ran": 1
+   "explain": "Line 1 makes a new list, [1, 2]. The name a points to it."
   },
   {
    "event": "line",
@@ -75,11 +75,11 @@
      ]
     }
    },
+   "ran": 2,
    "changed": {
     "f1.b": []
    },
-   "explain": "Line 2 does not make a copy. Now b and a point to the same list.",
-   "ran": 2
+   "explain": "Line 2 does not make a copy. Now b and a point to the same list."
   },
   {
    "event": "end",
@@ -109,11 +109,11 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {
     "o1.2": []
    },
-   "explain": "Line 3 adds 3 to the end of the list. This also changes a, because a and b are the same list.",
-   "ran": 3
+   "explain": "Line 3 adds 3 to the end of the list. This also changes a, because a and b are the same list."
   }
  ],
  "output": [],

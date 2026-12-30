@@ -23,6 +23,7 @@ SHOW_ITEMS = 20             # items shown for one list, dict, set or object
 SHOW_TEXT = 200             # letters shown for one string
 SHOW_CALLS = 50             # open calls shown in one step
 MAX_CALLS = 1000            # open calls allowed, the same limit as normal Python
+REAL_LIMIT = 2001           # what Python gets, so that the tracer has room. Odd, to notice a change
 SHOW_OUTPUT = 200_000       # letters printed by the whole program
 HIDDEN = {"<listcomp>", "<setcomp>", "<dictcomp>", "<genexpr>", "__annotate__"}
 
@@ -55,6 +56,16 @@ def one_line_loops(tree):
 
 # ---------- values ----------
 
+def is_any(kind, *types_):
+    """`kind in types_` would run __eq__ of the user's metaclass. `is` runs nothing."""
+    return any(kind is t for t in types_)
+
+
+def of_class(kind, name):
+    """The name, module or parents of a class, without running the user's code."""
+    return type.__getattribute__(kind, name)
+
+
 def scalar(value):
     """JSON form of a simple value, or None if the value is not simple."""
     kind = type(value)
@@ -69,7 +80,7 @@ def scalar(value):
         if len(value) <= SHOW_TEXT:
             return value
         return {"word": f"{json.dumps(value[:40])[:-1]}…\" ({len(value):,} letters)"}
-    if kind in (float, complex, range):
+    if is_any(kind, float, complex, range):
         return {"num": repr(value)}
     if kind is bytes and len(value) <= SHOW_TEXT:
         return {"num": repr(value)}
@@ -91,14 +102,14 @@ class Heap:
         kind = type(value)
         if issubclass(kind, type):
             return {"word": "class"}
-        if kind in (types.FunctionType, types.BuiltinFunctionType, types.MethodType):
+        if is_any(kind, types.FunctionType, types.BuiltinFunctionType, types.MethodType):
             return {"word": "function"}
         if kind is types.ModuleType:
             return {"word": "module"}
         containers = (list, tuple, dict, set, frozenset, collections.deque)
-        own_class = kind.__module__ == "__main__" and not issubclass(kind, io.IOBase)
+        own_class = of_class(kind, "__module__") == "__main__" and not issubclass(kind, io.IOBase)
         if not issubclass(kind, containers) and not own_class:
-            return {"word": "function" if callable(value) else kind.__name__}
+            return {"word": "function" if callable(value) else of_class(kind, "__name__")}
         if id(value) not in self.ids:
             self.ids[id(value)] = f"o{len(self.ids) + 1}"
             self.keep.append(value)
@@ -107,7 +118,7 @@ class Heap:
 
     def key(self, key, todo):
         """A dict key such as (0, 1) is easier to read as text than as an arrow."""
-        if type(key) is tuple and all(type(k) in (int, str, float, bool) for k in key):
+        if type(key) is tuple and all(is_any(type(k), int, str, float, bool) for k in key):
             text = repr(key)
             return {"num": text if len(text) <= SHOW_TEXT else text[:SHOW_TEXT] + "…"}
         return self.encode(key, todo)
@@ -115,7 +126,7 @@ class Heap:
     def describe(self, value, todo):
         """One heap entry. Base class methods are used, so no user code runs here."""
         kind = type(value)
-        entry = {"type": kind.__name__}
+        entry = {"type": of_class(kind, "__name__")}
         for base in (list, tuple, set, frozenset, collections.deque):
             if issubclass(kind, base):
                 some = itertools.islice(base.__iter__(value), SHOW_ITEMS)
@@ -124,7 +135,8 @@ class Heap:
                 break
         else:
             if issubclass(kind, dict):
-                pairs, name = dict.items(value), "rows"
+                base = collections.OrderedDict if issubclass(kind, collections.OrderedDict) else dict
+                pairs, name = base.items(value), "rows"
             else:
                 pairs, name = fields(value).items(), "fields"
             some = itertools.islice(pairs, SHOW_ITEMS)
@@ -148,18 +160,16 @@ class Heap:
 def fields(obj):
     """The attributes stored on an object, found without calling its own methods."""
     found = {}
-    for cls in reversed(type(obj).__mro__):
-        for name, slot in vars(cls).items():
+    for cls in reversed(of_class(type(obj), "__mro__")):
+        for name, slot in of_class(cls, "__dict__").items():
             if type(slot) is types.MemberDescriptorType:        # made by __slots__
                 try:
                     found[name] = slot.__get__(obj)
                 except AttributeError:
                     pass                                        # not set yet
-    try:
-        found.update(object.__getattribute__(obj, "__dict__"))
-    except AttributeError:
-        pass
-    return found
+            elif name == "__dict__" and type(slot) is types.GetSetDescriptorType:
+                found.update(dict.items(slot.__get__(obj)))     # the normal attributes
+    return {k: v for k, v in found.items() if type(k) is str and not k.startswith("__")}
 
 
 # ---------- the recorder ----------
@@ -198,6 +208,7 @@ class Recorder:
         if self.count == self.limit:
             self.stop({"kind": "steps"})
         self.count += 1
+        self.last_step = step
         self.write(step)
 
     def add_output(self, kind, text):
@@ -256,7 +267,10 @@ class Recorder:
         if event == "line":
             self.on_line(frame)
         elif event == "exception":
-            if self.error is not arg[1]:
+            loop_ended = arg[0] is StopIteration and operation(frame) == "FOR_ITER"
+            if loop_ended:
+                self.error = None
+            elif self.error is not arg[1]:
                 self.error = arg[1]
                 self.failed = self.snapshot("exception", self.line_of(frame), frame)
         elif event == "return":
@@ -269,19 +283,18 @@ class Recorder:
     def on_line(self, frame):
         line, position = self.line_of(frame), frame.f_lasti
         old_line, old_position = self.lines.get(frame, (None, 0))
-        caught = self.error if type(self.error) is not StopIteration else None     # it ends a for loop
-        self.error = None
-        if line == old_line and position > old_position and line not in self.loops and not caught:
+        if line == old_line and position > old_position and line not in self.loops:
             return              # still inside the same statement
         self.lines[frame] = (line, position)
         step = self.snapshot("line", line, frame)
-        if caught:
-            step["caught"] = {**describe_error(caught), "line": self.failed["line"]}
+        if self.error:
+            step["caught"] = {**describe_error(self.error), "line": self.failed["line"]}
+            self.error = None
         self.add_step(step)
 
     def on_return(self, frame, value):
         code = frame.f_code
-        how = dis.opname[code.co_code[frame.f_lasti]]
+        how = operation(frame)
         # Python 3.13 already points at the RESUME after the yield.
         yields = how == "YIELD_VALUE" or how == "RESUME" and not self.error
         if not yields and not how.startswith("RETURN_"):
@@ -308,20 +321,25 @@ class Recorder:
     def finish(self, error):
         if error is None:
             return self.write({"end": {"kind": "done"}})
-        step = self.failed
+        step = self.failed or self.last_step       # no failed step: the program turned tracing off
         if isinstance(error, SystemExit):               # exit() is a normal way to end
             if isinstance(error.code, str):
                 self.add_output("print", error.code + "\n")
             self.add_step({**step, "event": "end", "line": None})
             return self.write({"end": {"kind": "done"}})
-        self.add_step(step)
+        self.add_step({**step, "event": "exception"})
         self.write({"end": {"kind": "error", **describe_error(error), "line": step["line"]}})
+
+
+def operation(frame):
+    """The name of the bytecode operation that the frame is at."""
+    return dis.opname[frame.f_code.co_code[frame.f_lasti]]
 
 
 def calls_allowed():
     """1,000, or what the program itself set with sys.setrecursionlimit()."""
     now = sys.getrecursionlimit()
-    return MAX_CALLS if now == MAX_CALLS * 2 else now - 50
+    return MAX_CALLS if now == REAL_LIMIT else now - 50
 
 
 def function_name(frame):
@@ -335,33 +353,41 @@ def describe_error(error):
         message = str(error)
     except Exception:           # a broken __str__ in the user's own error class
         message = ""
-    return {"type": type(error).__name__, "message": message[:SHOW_TEXT * 5]}
+    return {"type": of_class(type(error), "__name__"), "message": message[:SHOW_TEXT * 5]}
 
 
 # ---------- print and input ----------
 
-class Output(io.TextIOBase):
+class Screen(io.RawIOBase):
+    """Where print() ends up. Python hands over bytes, as it does for a real terminal."""
+
     def __init__(self, recorder):
         self.recorder = recorder
 
     def writable(self):
         return True
 
-    def write(self, text):
-        if not isinstance(text, str):
-            raise TypeError(f"write() argument must be str, not {type(text).__name__}")
-        self.recorder.add_output("print", text)
-        return len(text)
+    def write(self, data):
+        self.recorder.add_output("print", bytes(data).decode("utf-8", "replace"))
+        return len(data)
 
 
 class Input(io.StringIO):
-    recorder = None
+    def __init__(self, text, recorder):
+        super().__init__(text)
+        self.recorder = recorder
+        self.buffer = io.BytesIO(text.encode("utf-8"))      # for sys.stdin.buffer
 
-    def readline(self, *size):
-        text = super().readline(*size)
+    def echo(self, text):
         if text:                # show the Enter key too, as a terminal does
             self.recorder.add_output("typed", text.removesuffix("\n") + "\n")
         return text
+
+    def readline(self, *size):
+        return self.echo(super().readline(*size))
+
+    def read(self, *size):
+        return self.echo(super().read(*size))
 
 
 # ---------- start ----------
@@ -385,14 +411,13 @@ def main(program, stdin, steps, limit):
     if not tree.body:           # only comments or empty lines
         return recorder.finish(None)
     with open(stdin, encoding="utf-8") as f:
-        sys.stdin = Input(f.read())
-    sys.stdin.recorder = recorder
-    sys.stdout = sys.stderr = Output(recorder)
+        sys.stdin = Input(f.read(), recorder)
+    sys.stdout = sys.stderr = io.TextIOWrapper(Screen(recorder), encoding="utf-8", newline="\n", write_through=True)
     sys.argv = ["program.py"]
     sys.path[0] = ""            # `import tracer` in the user's code must not find this file
     module = types.ModuleType("__main__")       # dataclasses and pickle look for it here
     sys.modules["__main__"] = module
-    sys.setrecursionlimit(MAX_CALLS * 2)
+    sys.setrecursionlimit(REAL_LIMIT)
 
     error = None
     sys.settrace(recorder.on_call)

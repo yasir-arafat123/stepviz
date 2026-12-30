@@ -33,11 +33,11 @@
     }
    ],
    "heap": {},
+   "ran": 1,
    "changed": {
     "f1.time": []
    },
-   "explain": "Line 1 loads the time module.",
-   "ran": 1
+   "explain": "Line 1 loads the time module."
   },
   {
    "event": "line",
@@ -55,9 +55,9 @@
     }
    ],
    "heap": {},
+   "ran": 3,
    "changed": {},
-   "explain": "print writes Waiting... to the output.",
-   "ran": 3
+   "explain": "print writes Waiting... to the output."
   }
  ],
  "output": [

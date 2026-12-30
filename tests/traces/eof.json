@@ -31,11 +31,11 @@
     }
    ],
    "heap": {},
+   "ran": 1,
    "changed": {
     "f1.first": []
    },
-   "explain": "input() showed \"First name? \" and read \"Rafi\" from your input. Now first is \"Rafi\".",
-   "ran": 1
+   "explain": "input() showed \"First name? \" and read \"Rafi\" from your input. Now first is \"Rafi\"."
   },
   {
    "event": "exception",
@@ -51,9 +51,9 @@
     }
    ],
    "heap": {},
+   "ran": 2,
    "changed": {},
-   "explain": "Line 2 asks for input, but your input has no lines left.",
-   "ran": 2
+   "explain": "Line 2 asks for input, but your input has no lines left."
   }
  ],
  "output": [

@@ -33,11 +33,11 @@
     }
    ],
    "heap": {},
+   "ran": 1,
    "changed": {
     "f1.fact": []
    },
    "explain": "Line 1 makes the function fact. The code inside it does not run yet.",
-   "ran": 1,
    "ask": "call"
   },
   {
@@ -64,11 +64,11 @@
     }
    ],
    "heap": {},
+   "ran": 6,
    "changed": {
     "f2.n": []
    },
    "explain": "Line 6 calls fact(n=4). A new box opens, and line 6 waits.",
-   "ran": 6,
    "ask": "if"
   },
   {
@@ -95,9 +95,9 @@
     }
    ],
    "heap": {},
+   "ran": 2,
    "changed": {},
    "explain": "`n == 1` is 4 == 1, which is False. So line 3 will be skipped.",
-   "ran": 2,
    "ask": "call"
   },
   {
@@ -132,11 +132,11 @@
     }
    ],
    "heap": {},
+   "ran": 4,
    "changed": {
     "f3.n": []
    },
    "explain": "Line 4 calls fact(n=3). A new box opens, and line 4 waits.",
-   "ran": 4,
    "ask": "if"
   },
   {
@@ -171,9 +171,9 @@
     }
    ],
    "heap": {},
+   "ran": 2,
    "changed": {},
    "explain": "`n == 1` is 3 == 1, which is False. So line 3 will be skipped.",
-   "ran": 2,
    "ask": "call"
   },
   {
@@ -216,11 +216,11 @@
     }
    ],
    "heap": {},
+   "ran": 4,
    "changed": {
     "f4.n": []
    },
    "explain": "Line 4 calls fact(n=2). A new box opens, and line 4 waits.",
-   "ran": 4,
    "ask": "if"
   },
   {
@@ -263,9 +263,9 @@
     }
    ],
    "heap": {},
+   "ran": 2,
    "changed": {},
    "explain": "`n == 1` is 2 == 1, which is False. So line 3 will be skipped.",
-   "ran": 2,
    "ask": "call"
   },
   {
@@ -316,11 +316,11 @@
     }
    ],
    "heap": {},
+   "ran": 4,
    "changed": {
     "f5.n": []
    },
    "explain": "Line 4 calls fact(n=1). A new box opens, and line 4 waits.",
-   "ran": 4,
    "ask": "if"
   },
   {
@@ -371,9 +371,9 @@
     }
    ],
    "heap": {},
+   "ran": 2,
    "changed": {},
    "explain": "`n == 1` is 1 == 1, which is True. So line 3 will run.",
-   "ran": 2,
    "ask": "return"
   },
   {
@@ -425,9 +425,9 @@
    ],
    "returns": 1,
    "heap": {},
+   "ran": 3,
    "changed": {},
-   "explain": "fact(n=1) returns 1 to line 4.",
-   "ran": 3
+   "explain": "fact(n=1) returns 1 to line 4."
   },
   {
    "event": "return",
@@ -470,9 +470,9 @@
    ],
    "returns": 2,
    "heap": {},
+   "ran": 4,
    "changed": {},
-   "explain": "The call gave back 1. `n * fact(n - 1)` is 2 * 1, so fact(n=2) returns 2 to line 4.",
-   "ran": 4
+   "explain": "The call gave back 1. `n * fact(n - 1)` is 2 * 1, so fact(n=2) returns 2 to line 4."
   },
   {
    "event": "return",
@@ -507,9 +507,9 @@
    ],
    "returns": 6,
    "heap": {},
+   "ran": 4,
    "changed": {},
-   "explain": "The call gave back 2. `n * fact(n - 1)` is 3 * 2, so fact(n=3) returns 6 to line 4.",
-   "ran": 4
+   "explain": "The call gave back 2. `n * fact(n - 1)` is 3 * 2, so fact(n=3) returns 6 to line 4."
   },
   {
    "event": "return",
@@ -536,9 +536,9 @@
    ],
    "returns": 24,
    "heap": {},
+   "ran": 4,
    "changed": {},
-   "explain": "The call gave back 6. `n * fact(n - 1)` is 4 * 6, so fact(n=4) returns 24 to line 6.",
-   "ran": 4
+   "explain": "The call gave back 6. `n * fact(n - 1)` is 4 * 6, so fact(n=4) returns 24 to line 6."
   },
   {
    "event": "line",
@@ -557,11 +557,11 @@
     }
    ],
    "heap": {},
+   "ran": 6,
    "changed": {
     "f1.result": []
    },
-   "explain": "The call gave back 24. Now result is 24.",
-   "ran": 6
+   "explain": "The call gave back 24. Now result is 24."
   },
   {
    "event": "end",
@@ -580,9 +580,9 @@
     }
    ],
    "heap": {},
+   "ran": 7,
    "changed": {},
-   "explain": "print writes 24 to the output.",
-   "ran": 7
+   "explain": "print writes 24 to the output."
   }
  ],
  "output": [

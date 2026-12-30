@@ -16,7 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from explain import add_explanations
 from tracer import TIME_LIMIT
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 PORT = 8000
 
 # The docs pages load files from the internet, so they are off.

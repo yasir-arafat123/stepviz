@@ -33,11 +33,11 @@
     }
    ],
    "heap": {},
+   "ran": 1,
    "changed": {
     "f1.average": []
    },
    "explain": "Line 1 makes the function average. The code inside it does not run yet.",
-   "ran": 1,
    "ask": "call"
   },
   {
@@ -74,12 +74,12 @@
      ]
     }
    },
+   "ran": 5,
    "changed": {
     "f2.xs": [],
     "o1": []
    },
-   "explain": "Line 5 calls average(xs=[4, 8]). A new box opens, and line 5 waits.",
-   "ran": 5
+   "explain": "Line 5 calls average(xs=[4, 8]). A new box opens, and line 5 waits."
   },
   {
    "event": "line",
@@ -116,11 +116,11 @@
      ]
     }
    },
+   "ran": 2,
    "changed": {
     "f2.total": []
    },
    "explain": "sum(xs) adds the items of [4, 8]. Now total is 12.",
-   "ran": 2,
    "ask": "return"
   },
   {
@@ -161,9 +161,9 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {},
-   "explain": "`total / len(xs)` is 12 / 2, so average(xs=[4, 8]) returns 6.0 to line 5.",
-   "ran": 3
+   "explain": "`total / len(xs)` is 12 / 2, so average(xs=[4, 8]) returns 6.0 to line 5."
   },
   {
    "event": "line",
@@ -181,9 +181,9 @@
     }
    ],
    "heap": {},
+   "ran": 5,
    "changed": {},
    "explain": "The call gave back 6.0. print writes 6.0 to the output.",
-   "ran": 5,
    "ask": "call"
   },
   {
@@ -217,12 +217,12 @@
      "items": []
     }
    },
+   "ran": 6,
    "changed": {
     "f3.xs": [],
     "o2": []
    },
-   "explain": "Line 6 calls average(xs=[]). A new box opens, and line 6 waits.",
-   "ran": 6
+   "explain": "Line 6 calls average(xs=[]). A new box opens, and line 6 waits."
   },
   {
    "event": "line",
@@ -256,11 +256,11 @@
      "items": []
     }
    },
+   "ran": 2,
    "changed": {
     "f3.total": []
    },
    "explain": "sum(xs) adds the items of []. Now total is 0.",
-   "ran": 2,
    "ask": "return"
   },
   {
@@ -295,9 +295,9 @@
      "items": []
     }
    },
+   "ran": 3,
    "changed": {},
-   "explain": "`total / len(xs)` is 0 / 0. Python cannot divide by zero. len(xs) is 0 because xs is empty.",
-   "ran": 3
+   "explain": "`total / len(xs)` is 0 / 0. Python cannot divide by zero. len(xs) is 0 because xs is empty."
   }
  ],
  "output": [

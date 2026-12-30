@@ -42,12 +42,12 @@
      ]
     }
    },
+   "ran": 1,
    "changed": {
     "f1.words": [],
     "o1": []
    },
-   "explain": "Line 1 makes a new list, ['tea', 'rice', 'tea']. The name words points to it.",
-   "ran": 1
+   "explain": "Line 1 makes a new list, ['tea', 'rice', 'tea']. The name words points to it."
   },
   {
    "event": "line",
@@ -81,12 +81,12 @@
      "rows": []
     }
    },
+   "ran": 2,
    "changed": {
     "f1.count": [],
     "o2": []
    },
    "explain": "Line 2 makes a new empty dictionary. The name count points to it.",
-   "ran": 2,
    "ask": "loop"
   },
   {
@@ -122,11 +122,11 @@
      "rows": []
     }
    },
+   "ran": 3,
    "changed": {
     "f1.w": []
    },
-   "explain": "Line 3 takes the next item from words. Now w is \"tea\".",
-   "ran": 3
+   "explain": "Line 3 takes the next item from words. Now w is \"tea\"."
   },
   {
    "event": "line",
@@ -166,11 +166,11 @@
      ]
     }
    },
+   "ran": 4,
    "changed": {
     "o2.\"tea\"": []
    },
    "explain": "\"tea\" was not in count. It is added with the value 1.",
-   "ran": 4,
    "ask": "loop"
   },
   {
@@ -211,13 +211,13 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {
     "f1.w": [
      "tea"
     ]
    },
-   "explain": "Line 3 takes the next item from words. Now w is \"rice\".",
-   "ran": 3
+   "explain": "Line 3 takes the next item from words. Now w is \"rice\"."
   },
   {
    "event": "line",
@@ -261,11 +261,11 @@
      ]
     }
    },
+   "ran": 4,
    "changed": {
     "o2.\"rice\"": []
    },
    "explain": "\"rice\" was not in count. It is added with the value 1.",
-   "ran": 4,
    "ask": "loop"
   },
   {
@@ -310,13 +310,13 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {
     "f1.w": [
      "rice"
     ]
    },
-   "explain": "Line 3 takes the next item from words. Now w is \"tea\".",
-   "ran": 3
+   "explain": "Line 3 takes the next item from words. Now w is \"tea\"."
   },
   {
    "event": "line",
@@ -360,13 +360,13 @@
      ]
     }
    },
+   "ran": 4,
    "changed": {
     "o2.\"tea\"": [
      1
     ]
    },
    "explain": "\"tea\" is already in count. Its value changes from 1 to 2.",
-   "ran": 4,
    "ask": "loop"
   },
   {
@@ -411,9 +411,9 @@
      ]
     }
    },
+   "ran": 3,
    "changed": {},
-   "explain": "words has no items left, so this loop ends.",
-   "ran": 3
+   "explain": "There is no next item in words, so this loop ends."
   },
   {
    "event": "end",
@@ -457,9 +457,9 @@
      ]
     }
    },
+   "ran": 5,
    "changed": {},
-   "explain": "print writes {'tea': 2, 'rice': 1} to the output.",
-   "ran": 5
+   "explain": "print writes {'tea': 2, 'rice': 1} to the output."
   }
  ],
  "output": [

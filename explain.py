@@ -7,15 +7,17 @@ recorded. If it does not, or if no rule fits, the sentence says only which line 
 All sentences are in this file, so a second language can be added here.
 """
 import ast
-import builtins
 import json
 import logging
 import operator
+import re
 
-from tracer import scalar
+from tracer import scalar, statement_starts
 
 LONG = 60       # longer code or values are left out of a sentence
 KINDS = {"dict": "dictionary"}
+# A subclass from the user can have its own len() or [], so only these can be worked out.
+KNOWN = {"list", "tuple", "dict", "set", "frozenset", "deque", "defaultdict", "Counter", "OrderedDict"}
 
 
 class Unknown(Exception):
@@ -56,12 +58,13 @@ def same(a, b):
 class View:
     """One saved step, seen from one of its frames."""
 
-    def __init__(self, step, frame_id, calls=()):
+    def __init__(self, step, frame_id, calls=(), began=None):
         self.step, self.heap = step, step["heap"]
         self.frame = next((f for f in step["frames"] if f["id"] == frame_id), None)
         if self.frame is None:
             raise Unknown
         self.calls = dict(calls)        # Call node -> value it gave back
+        self.began = began              # the same line before its calls ran
 
     def names(self):
         first = self.step["frames"][0]
@@ -74,6 +77,13 @@ class View:
         if not is_ref(value) or value["ref"] not in self.heap:
             raise Unknown
         return self.heap[value["ref"]]
+
+    def box(self, value):
+        """The entry of a list, dictionary or other known container."""
+        entry = self.entry(value)
+        if entry["type"] not in KNOWN or "fields" in entry:
+            raise Unknown
+        return entry
 
     def get(self, node):
         method = getattr(self, "get_" + type(node).__name__, None)
@@ -112,7 +122,7 @@ class View:
         if isinstance(box, str):
             items, more = box, 0
         else:
-            entry = self.entry(box)
+            entry = self.box(box)
             if "rows" in entry:
                 for k, value in entry["rows"]:
                     if same(k, key):
@@ -134,10 +144,7 @@ class View:
     def size(self, value):
         if isinstance(value, str):
             return len(value)
-        entry = self.entry(value)
-        if "fields" in entry:
-            raise Unknown
-        return len(entry.get("items", entry.get("rows"))) + entry.get("more", 0)
+        return length(self.box(value))
 
     def get_BinOp(self, node):
         a, b = plain(self.get(node.left)), plain(self.get(node.right))
@@ -181,11 +188,11 @@ class View:
     def contains(self, box, value):
         if isinstance(box, str) and isinstance(value, str):
             return value in box
-        entry = self.entry(box)
+        entry = self.box(box)
         inside = entry["items"] if "items" in entry else [k for k, _ in entry.get("rows", [])]
         if any(same(v, value) for v in inside):
             return True
-        if "fields" in entry or "more" in entry or is_ref(value) or any(map(is_ref, inside)):
+        if "more" in entry or is_ref(value) or any(map(is_ref, inside)):
             raise Unknown
         return plain(value) in [plain(v) for v in inside]
 
@@ -228,8 +235,7 @@ class View:
                     return text
             except Unknown:
                 pass
-            size = self.size(value)
-            return f"{a_or_an(kind(entry))} with {count(size, 'item')}"
+            return f"{a_or_an(kind(entry))} with {count(length(entry), 'item')}"
         if isinstance(value, dict):
             word = value.get("word")
             return value["num"] if word is None else word if word[0] == '"' else a_or_an(word)
@@ -254,8 +260,10 @@ class View:
         return f"[{items}]"
 
     def flat(self, value):
-        if is_ref(value) and any(map(is_ref, self.entry(value).get("items", [{"ref": 0}]))):
-            raise Unknown               # two levels are enough, and a list can contain itself
+        if is_ref(value):               # two levels are enough, and a list can contain itself
+            entry = self.entry(value)
+            if "items" not in entry or any(map(is_ref, entry["items"])):
+                raise Unknown
         return self.inside(value)
 
     def filled(self, node):
@@ -267,6 +275,14 @@ class View:
                 value = view.get(node)
                 text = view.inside(value) if is_ref(value) else view.say(value)
                 return ast.Name(id=text)
+
+            def visit_NamedExpr(self, node):
+                raise Unknown           # 5 := 9 makes no sense
+
+            def visit_Compare(self, node):
+                if any(isinstance(op, (ast.Is, ast.IsNot)) for op in node.ops):
+                    raise Unknown       # [1] is [1] looks False, but it can be True
+                return self.generic_visit(node)
             visit_Name = visit_Attribute = visit_Subscript = visit_Call = leaf
 
         # Parse a copy, because the transformer changes the tree.
@@ -277,7 +293,13 @@ class View:
         text = ast.unparse(Fill().visit(copy))
         if len(text) > LONG:
             raise Unknown
+        if self.began and self.began.filled(node) != text:
+            raise Unknown               # a call changed a value, so it is not clear which one was used
         return text
+
+
+def length(entry):
+    return len(entry.get("items", entry.get("rows"))) + entry.get("more", 0)
 
 
 def kind(entry):
@@ -304,7 +326,9 @@ def first_local(frame):
 
 
 def is_leaf(node):
-    return isinstance(node, (ast.Name, ast.Attribute, ast.Subscript))
+    """A name, a.b or a[i]: code that only looks something up. A slice makes a new object."""
+    return isinstance(node, (ast.Name, ast.Attribute)) \
+        or isinstance(node, ast.Subscript) and not isinstance(node.slice, ast.Slice)
 
 
 def root(node):
@@ -339,7 +363,7 @@ class Changes:
             old = self.heap.get(name)
             if old is None:
                 changed[name] = []
-            elif old != entry or same(old, entry) is False:
+            elif not same(old, entry):
                 self.compare_entry(changed, name, old, entry)
             self.heap[name] = entry
         return changed
@@ -373,8 +397,10 @@ class Changes:
 # ---------- the sentences ----------
 
 class Explainer:
-    def __init__(self, code, output):
+    def __init__(self, code, output, end):
+        self.end = end
         tree = ast.parse(code)
+        self.starts = statement_starts(tree)
         self.nodes = {}         # line -> statements that start there, outer one first
         self.functions = []
         for node in ast.walk(tree):
@@ -389,6 +415,8 @@ class Explainer:
             self.output.setdefault(part["step"], []).append(part)
         self.calls = {}         # frame id -> "fact(n=4)"
         self.gave = {}          # frame id -> [(function, value)] for the line it is on
+        self.began = {}         # frame id -> the step where its line began
+        self.building = set()   # frame ids of __init__ calls that set up a new object
         self.paused = set()     # frame ids that have used yield
 
     def explain(self, i, before, now):
@@ -420,14 +448,15 @@ class Explainer:
     def remember_calls(self):
         now, top = self.now, self.now["frames"][-1]
         if now["event"] == "line":
-            self.gave[top["id"]] = []
+            self.gave[top["id"]], self.began[top["id"]] = [], now
         elif now["event"] == "return" and len(now["frames"]) > 1:
             if now.get("yields"):
                 self.paused.add(top["id"])
                 return
             name, value = top["func"].split(".")[-1], now["returns"]
-            if name == "__init__":
-                name, value = top["func"].split(".")[-2], first_local(top)
+            if top["id"] in self.building:
+                value = first_local(top)
+                name = now["heap"][value["ref"]]["type"]
             self.gave.setdefault(now["frames"][-2]["id"], []).append((name, value))
 
     def sentence(self, nodes):
@@ -445,7 +474,7 @@ class Explainer:
         top = now["frames"][-1]["id"]
         if top != self.fid:
             if top in self.paused:
-                return f"Line {self.line} asks {self.calls[top]} for the next value. It goes on from where it paused."
+                return f"Line {now['frames'][-2]['line']} asks {self.calls[top]} for the next value. It goes on from where it paused."
             raise Unknown
         return self.statement(nodes)
 
@@ -458,17 +487,25 @@ class Explainer:
             asked = [(name, c) for name, c in asked if name in names]
             if [name for name, _ in asked] == [name for name, _ in gave]:
                 calls = {c: value for (_, c), (_, value) in zip(asked, gave)}
-        return View(self.before, self.fid, calls), View(self.now, self.fid)
+        began = View(self.began[self.fid], self.fid, calls) if gave else None
+        return View(self.before, self.fid, calls, began), View(self.now, self.fid)
 
     # --- calls ---
 
     def arguments(self, frame):
         line = frame["line"]
-        inside = [f for f in self.functions if f.lineno <= line <= f.end_lineno
-                  and (getattr(f, "name", "lambda") == frame["func"].split(".")[-1])]
-        if not inside:
+        found = []
+        for f in self.functions:
+            names = [x.arg for x in ast.walk(f.args) if isinstance(x, ast.arg)]
+            is_lambda = isinstance(f, ast.Lambda) and frame["func"].endswith("lambda")
+            if is_lambda and self.starts[f.lineno] == line and set(names) <= set(frame["locals"]):
+                found.append((len(names), 0, f.args))       # two lambdas on one line: the one that fits
+            elif not is_lambda and f.lineno <= line <= f.end_lineno \
+                    and getattr(f, "name", "") == frame["func"].split(".")[-1]:
+                found.append((f.lineno, f.col_offset, f.args))
+        if not found:
             return []
-        a = max(inside, key=lambda f: (f.lineno, f.col_offset)).args
+        a = max(found, key=lambda item: item[:2])[2]
         names = [x.arg for x in [*a.posonlyargs, *a.args, a.vararg, *a.kwonlyargs, a.kwarg] if x]
         if frame["func"].endswith(".__init__") or names[:1] in (["self"], ["cls"]):
             names = names[1:]
@@ -485,6 +522,7 @@ class Explainer:
         top, line = self.now["frames"][-1], self.line
         me = first_local(top)
         if top["func"].endswith(".__init__") and is_ref(me) and self.now["changed"].get(me["ref"]) == []:
+            self.building.add(top["id"])
             view = View(self.now, top["id"])
             given = [f"{n} = {view.say(v)}" for n, v in self.arguments(top)]
             text = f"Line {line} makes a new {view.entry(me)['type']} object. __init__ runs to set it up"
@@ -546,13 +584,12 @@ class Explainer:
         return method(nodes[0])
 
     def one_line_if(self, nodes):
-        """`if n < 2: return n`. Only the skipped case is certain."""
-        if not nodes or not isinstance(nodes[0], ast.If) or nodes[0].orelse:
+        """`if n < 2: return n`. The next line does not show what happened, so work out the test."""
+        if not nodes or not isinstance(nodes[0], ast.If) or self.gave.get(self.fid):
             raise Unknown
         old, _ = self.views(nodes[0].test)
-        if old.truth(old.get(nodes[0].test)):
-            raise Unknown
-        return f"{self.test(nodes[0].test, False)} So the rest of line {self.line} is skipped."
+        truth = old.truth(old.get(nodes[0].test))
+        return f"{self.test(nodes[0].test, truth)} So the rest of line {self.line} {'runs' if truth else 'is skipped'}."
 
     def goes_inside(self, node):
         """Did the program go into the body of this if or loop?"""
@@ -561,28 +598,39 @@ class Explainer:
 
     def test(self, node, truth):
         """The part of the sentence that says why a test was True or False."""
+        if isinstance(node, ast.Constant):
+            return f"This test is always {truth}."
         code = ast.unparse(node)
         code = f"`{code}`" if len(code) <= LONG else "The test"
-        plain_text = f"{self.call_back}{code} is {truth}."
         old, _ = self.views(node)
         try:
-            value = old.get(node)
-            if is_leaf(node) and is_ref(value) and "fields" in old.entry(value):
-                return f"{self.call_back}{code} is {old.say(value)}, which counts as {truth}."
-            if old.truth(value) != truth:
-                return plain_text
-            if isinstance(node, ast.Compare) and isinstance(node.ops[0], (ast.Is, ast.IsNot)) \
-                    and is_leaf(node.left) and len(node.ops) == 1:
-                left = old.say(old.get(node.left))
-                return f"{self.call_back}{ast.unparse(node.left)} is {left}, so {code} is {truth}."
-            if isinstance(value, bool):
-                values = old.filled(node)
-                if values in (str(truth), code.strip("`")):
-                    return plain_text
-                return f"{self.call_back}{code} is {values}, which is {truth}."
-            return f"{self.call_back}{code} is {old.say(value)}, which counts as {truth}."
+            why = self.test_reason(node, code, truth, old)
         except Unknown:
-            return plain_text
+            why = None
+        if why and why[0] != truth:
+            if not self.call_back:      # the next line did not show the result after all
+                raise Unknown
+            why = None                  # a call changed the values
+        return self.call_back + (why[1] if why else f"{code} is {truth}.")
+
+    @staticmethod
+    def test_reason(node, code, truth, old):
+        """The result worked out from the saved values, and a sentence that shows how."""
+        value = old.get(node)
+        if is_leaf(node) and is_ref(value) and "fields" in old.entry(value):
+            return truth, f"{code} is {old.say(value)}, which counts as {truth}."
+        result = old.truth(value)
+        if not isinstance(value, bool):
+            return result, f"{code} is {old.say(value)}, which counts as {truth}."
+        if isinstance(node, ast.Compare) and isinstance(node.ops[0], (ast.Is, ast.IsNot)) and is_leaf(node.left):
+            left = old.say(old.get(node.left))
+            return result, f"{ast.unparse(node.left)} is {left}, so {code} is {truth}."
+        try:
+            values = old.filled(node)
+        except Unknown:
+            values = str(truth)
+        same_text = values in (str(truth), code.strip("`"))
+        return result, f"{code} is {truth}." if same_text else f"{code} is {values}, which is {truth}."
 
     def on_If(self, node):
         inside = self.goes_inside(node)
@@ -594,10 +642,10 @@ class Explainer:
 
     def on_For(self, node):
         source = ast.unparse(node.iter)
-        source = source if len(source) <= LONG else "the loop"
+        source = source if len(source) <= LONG else "the list of values"
         word = "value" if isinstance(node.iter, ast.Call) else "item"
         if not self.goes_inside(node):
-            return f"{source} has no {word}s left, so this loop ends."
+            return f"There is no next {word} in {source}, so this loop ends."
         _, new = self.views()
         names = [n for n in ast.walk(node.target) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)]
         if not names:
@@ -607,10 +655,8 @@ class Explainer:
 
     @staticmethod
     def phrase(view, name, value):
-        if is_ref(value):
-            entry = view.entry(value)
-            return f"{name} points to {view.say(value)}" if "fields" in entry else f"{name} is {view.say(value)}"
-        return f"{name} is {view.say(value)}"
+        verb = "points to" if is_ref(value) and "fields" in view.entry(value) else "is"
+        return f"{name} {verb} {view.say(value)}"
 
     def on_FunctionDef(self, node):
         return f"Line {self.line} makes the function {node.name}. The code inside it does not run yet."
@@ -661,7 +707,7 @@ class Explainer:
     def on_match_case(self, node):
         code = ast.unparse(node.pattern)[:LONG]
         return f"The value fits `{code}`, so this case runs." if self.goes_inside(node) \
-            else f"The value does not fit this case, so it is skipped."
+            else "The value does not fit this case, so it is skipped."
 
     def on_Delete(self, node):
         names = [t.id for t in node.targets if isinstance(t, ast.Name)]
@@ -697,8 +743,10 @@ class Explainer:
 
     def unpack(self, targets, value):
         old, new = self.views(value)
-        if any(isinstance(t, ast.Starred) or not is_leaf(t) for t in targets):
-            raise Unknown
+        names = [t.id for t in targets if isinstance(t, ast.Name)]
+        inside = [n.id for t in targets if not isinstance(t, ast.Name) for n in ast.walk(t) if isinstance(n, ast.Name)]
+        if not all(map(is_leaf, targets)) or len(set(names)) < len(names) or set(names) & set(inside):
+            raise Unknown               # in `i, xs[i] = 1, 5` the new i is used for xs[i]
         spots = [self.spot(t, old) for t in targets]
         labels, values = zip(*[(label, read(new)) for label, read in spots])
         text = join(self.phrase(new, n, v) for n, v in zip(labels, values))
@@ -743,14 +791,17 @@ class Explainer:
             text = self.points(target, value, label, result, old, new)
         else:
             text = self.becomes(target, value, label, was, result, old, new)
-        note = "" if isinstance(target, ast.Name) else self.shared(target.value, old.get(target.value), new)
+        nothing_new = was and same(was[0], result)
+        note = "" if isinstance(target, ast.Name) or nothing_new else \
+            self.shared(target.value, old.get(target.value), new)
         return text + note
 
     def dict_item(self, target, old, new, was, result):
         key, name = old.say(old.key(target.slice)), ast.unparse(target.value)
         if not was:
             return f"{self.call_back}{key} was not in {name}. It is added with the value {new.say(result)}."
-        change = f"stays {new.say(result)}" if same(was[0], result) else \
+        change = f"is now {new.say(result)}" if "word" in (result if isinstance(result, dict) else ()) else \
+            f"stays {new.say(result)}" if same(was[0], result) else \
             f"changes from {old.say(was[0])} to {new.say(result)}"
         return f"{self.call_back}{key} is already in {name}. Its value {change}."
 
@@ -759,27 +810,48 @@ class Explainer:
         entry = new.entry(result)
         word = kind(entry)
         points = f"The name {label} points to it." if isinstance(target, ast.Name) else f"{label} points to it."
-        gave = self.gave.get(self.fid, [])
-        if isinstance(value, ast.Call) and gave and same(gave[-1][1], result):
-            if "fields" in entry and gave[-1][0] == entry["type"]:
+        if isinstance(value, ast.Call) and self.before["event"] == "return":
+            call = self.before["frames"][-1]
+            if call["id"] in self.building and same(first_local(call), result):
                 return f"The new {word} is ready. {label} points to it."
-            return f"{self.call_back}{points}"
+            if self.call_back and same(self.before["returns"], result):
+                return f"{self.call_back}{points}"
         if is_leaf(value):
             source = ast.unparse(value)
-            if not same(old.get(value), result):
-                raise Unknown
-            if isinstance(target, ast.Name) and root(value) == target.id:
-                return f"{label} moves to the {word} that {source} pointed to."
-            return f"Line {self.line} does not make a copy. Now {label} and {source} point to the same {word}."
-        if self.now["changed"].get(result["ref"]) == []:
+            if self.is_known(value, result, old) and source != label:
+                if isinstance(target, ast.Name) and root(value) == target.id:
+                    return f"{label} moves to the {word} that {source} pointed to."
+                return f"Line {self.line} does not make a copy. Now {label} and {source} point to the same {word}."
+        elif self.now["changed"].get(result["ref"]) == [] and self.makes_new(value, word):
             if "fields" in entry:
                 return f"Line {self.line} makes a new {word} object. {points}"
-            if new.size(result) == 0:
+            if length(entry) == 0:
                 return f"Line {self.line} makes a new empty {word}. {points}"
             text = new.say(result)
             text = f"a new {word}, {text}" if not text.startswith(("a ", "an ")) else f"a new {text.split(' ', 1)[1]}"
             return f"Line {self.line} makes {text}. {points}"
-        return f"Now {label} points to {new.say(result)}."
+        return f"Now {self.phrase(new, label, result)}."
+
+    @staticmethod
+    def is_known(node, result, view):
+        try:
+            return same(view.get(node), result)
+        except Unknown:
+            return False
+
+    def makes_new(self, value, word):
+        """True if this code always makes a new object. q.pop() and max(xs) can give an old one."""
+        if isinstance(value, ast.Call):
+            name = getattr(value.func, "id", None)
+            return name in ("sorted", *KNOWN) or self.simple_class(value, word)
+        return not isinstance(value, (ast.IfExp, ast.BoolOp, ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom))
+
+    def simple_class(self, value, name):
+        """True if `Name(...)` always makes a new object. An Enum, for example, gives an old one."""
+        classes = [n for nodes in self.nodes.values() for n in nodes if isinstance(n, ast.ClassDef) and n.name == name]
+        return isinstance(value, ast.Call) and getattr(value.func, "id", None) == name and len(classes) == 1 \
+            and not classes[0].bases and not classes[0].keywords \
+            and all(getattr(n, "name", None) != "__new__" for n in classes[0].body)
 
     def becomes(self, target, value, label, was, result, old, new):
         """The new value is a number, a string or another simple value."""
@@ -788,10 +860,8 @@ class Explainer:
             owner = new.entry(old.get(target.value))["type"]
             end = f", so this {owner} points to nothing" if target.attr == "next" else ""
             return f"{label} is None for now{end}."
-        if is_leaf(value):
+        if is_leaf(value) and self.is_known(value, result, old):
             source = ast.unparse(value)
-            if not same(old.get(value), result):
-                raise Unknown
             if result is None:
                 verb = "was" if root(value) == root(target) else "is"
                 return f"{source} {verb} None, so now {label} is None."
@@ -802,12 +872,8 @@ class Explainer:
         if reason:
             change = f"changes from {old.say(was[0])} to {text}" if was and not same(was[0], result) else f"is {text}"
             return f"{self.call_back}{reason}. So {label} {change}."
-        return f"{self.call_back}{self.source_of(value, result, label, old)}ow {label} is {text}."
-
-    def source_of(self, value, result, label, old):
-        """Where a simple value came from. The sentence goes on with "ow n is 4"."""
-        known = self.read_input(value) or self.known_call(value, result, old)
-        return f"{known} N" if known else "N"
+        source = self.read_input(value) or self.known_call(value, result, old)
+        return f"{self.call_back}{source + ' ' if source else ''}Now {label} is {text}."
 
     def read_input(self, value):
         if not any(isinstance(c.func, ast.Name) and c.func.id == "input" for c in calls_in(value)):
@@ -832,7 +898,9 @@ class Explainer:
                 if old.is_builtin(func, "sum") and "items" in old.entry(box):
                     return f"sum({name}) adds the items of {old.say(box)}."
             if isinstance(func, ast.Attribute) and func.attr in ("pop", "popleft") and not args:
-                items = old.entry(old.get(func.value))
+                items = old.box(old.get(func.value))
+                if items["type"] not in ("list", "deque"):
+                    return None         # a set or a dictionary has no end
                 place = 0 if func.attr == "popleft" else -1
                 if "more" not in items and same(items["items"][place], result):
                     side = "front" if place == 0 else "end"
@@ -845,12 +913,17 @@ class Explainer:
         old, new = self.views(node.value)
         label, read = self.spot(node.target, old)
         was, result = read(old), read(new)
-        note = "" if isinstance(node.target, ast.Name) else \
+        note = "" if isinstance(node.target, ast.Name) or same(was, result) else \
             self.shared(node.target.value, old.get(node.target.value), new)
         if is_ref(result):
-            if not is_ref(was) or was != result:
+            if "fields" in new.entry(result):
+                raise Unknown
+            if was != result:
                 return f"Line {self.line} makes a new {kind(new.entry(result))} for {label}: {new.say(result)}.{note}"
-            return f"Line {self.line} adds to the {kind(new.entry(result))}. It is now {new.say(result)}." \
+            if old.entry(was) == new.entry(result):
+                return f"Line {self.line} changes nothing. {label} is still {new.say(result)}."
+            does = "adds to" if isinstance(node.op, ast.Add) else "changes"
+            return f"Line {self.line} {does} the {kind(new.entry(result))}. It is now {new.say(result)}." \
                 + self.shared(node.target, result, new)
         change = f"{label} stays {new.say(result)}" if same(was, result) else \
             f"{label} changes from {old.say(was)} to {new.say(result)}"
@@ -879,7 +952,7 @@ class Explainer:
             for other, value in frame["locals"].items():
                 if other == "self" or not same(value, box) or other in others:
                     continue
-                if other == name and frame["id"] != view.frame["id"]:
+                if other == name and frame["id"] != view.frame["id"] and name in view.frame["locals"]:
                     return f" This also changes {name} in {frame['func']}, because both names point to the same object."
                 if other != name:
                     others.append(other)
@@ -896,29 +969,32 @@ class Explainer:
         old, new = self.views(call)
         if old.is_builtin(call.func, "print"):
             text = "".join(p["text"] for p in self.output.get(self.i, []) if p["kind"] == "print")
-            text = text[:-1] if text.endswith("\n") else text
-            if not text:
-                return f"{self.call_back}print writes an empty line to the output."
-            if "\n" in text or len(text) > LONG:
+            if text in ("", "\n"):
+                return f"{self.call_back}print writes {'an empty line' if text else 'nothing'} to the output."
+            text = text.removesuffix("\n")
+            if "\n" in text or not text.strip() or len(text) > LONG:
                 return f"{self.call_back}print writes to the output."
             return f"{self.call_back}print writes {text} to the output."
+        if isinstance(call.func, ast.Attribute):
+            try:
+                return self.method(call, old, new)
+            except Unknown:
+                pass                    # not a method of a list, set or dictionary
         gave = self.gave.get(self.fid, [])
         if gave and gave[-1][0] == getattr(call.func, "id", getattr(call.func, "attr", None)):
             if gave[-1][1] is None or not self.call_back:
                 return f"The call is finished, so line {self.line} is done."
             return f"{self.call_back}Line {self.line} does not save it."
-        if isinstance(call.func, ast.Attribute):
-            return self.method(call, old, new)
         raise Unknown
 
     def method(self, call, old, new):
         base, name = call.func.value, call.func.attr
         box = old.get(base)
-        was, entry = old.entry(box), new.entry(box)
-        if "fields" in was:
-            raise Unknown
+        was, entry = old.box(box), new.box(box)
         word, start = kind(entry), f"{self.call_back}Line {self.line}"
         if was == entry:
+            if name == "sort" and "more" not in entry:
+                return f"{start} sorts the {word}, but it was already in order."
             if name == "add" and len(call.args) == 1 and old.contains(box, old.get(call.args[0])):
                 return f"{old.say(old.get(call.args[0]))} is already in the {word}, so nothing changes."
             raise Unknown
@@ -940,12 +1016,14 @@ class Explainer:
         top = self.now["frames"][-1]
         node = self.nodes.get(line, [None])[-1]
         view = View(self.now, top["id"])
-        error = end.get("type")
-        if error == "RecursionError":
+        error, message = end["type"], end["message"]
+        if error == "RecursionError" and "maximum recursion" in message:
             return "Too many calls are open, and each one waits for the next. Python stops here."
-        if error == "EOFError":
+        if error == "EOFError" and "reading a line" in message:
             return f"Line {line} asks for input, but your input has no lines left."
-        for part in ast.walk(node) if node else []:
+        # Python works out the right side of = first.
+        parts = [*ast.walk(node.value), *ast.walk(node)] if isinstance(node, ast.Assign) else ast.walk(node) if node else []
+        for part in parts:
             try:
                 text = self.cause(error, part, view, line)
             except Unknown:
@@ -961,11 +1039,14 @@ class Explainer:
             if isinstance(part.right, ast.Call):
                 text += f" {ast.unparse(part.right)} is 0 because {ast.unparse(part.right.args[0])} is empty."
             return text
-        if error == "NameError" and isinstance(part, ast.Name) and isinstance(part.ctx, ast.Load) \
-                and part.id not in view.names() and not hasattr(builtins, part.id):
-            return f"Line {line} uses the name {part.id}, but nothing has that name yet."
+        missing = re.match(r"name '(\w+)' is not defined", self.end["message"])
+        if error == "NameError" and missing:
+            return f"Line {line} uses the name {missing[1]}, but nothing has that name yet."
         if error in ("IndexError", "KeyError") and isinstance(part, ast.Subscript):
             box, key, name = view.get(part.value), view.key(part.slice), ast.unparse(part.value)
+            expected = view.inside(key) if error == "KeyError" else "index out of range"
+            if expected not in self.end["message"] or view.box(box)["type"] in ("defaultdict", "Counter"):
+                return None
             try:
                 view.item(box, key)
             except Missing:
@@ -993,21 +1074,17 @@ def add_explanations(code, steps, output, end):
     """Adds ran, changed, ask and explain to every step."""
     if not steps:
         return
-    explainer, changes = Explainer(code, output), Changes()
-    explainer.end = end
+    explainer, changes = Explainer(code, output, end), Changes()
     before = None
     for i, step in enumerate(steps):
         changed = changes.next(step)
-        step["changed"] = changed
+        if before is not None:
+            step["ran"], step["changed"] = before["line"], changed
         try:
             step["explain"] = explainer.explain(i, before, step)
         except Exception:       # a bug here must not hide the recorded steps
             logging.exception("No sentence for step %s", i)
             step["explain"] = f"Line {before['line']} ran." if before else ""
-        if before is None:
-            del step["changed"]
-        else:
-            step["ran"] = before["line"]
         ask = ask_kind(explainer, step, steps[i + 1] if i + 1 < len(steps) else None)
         if ask:
             step["ask"] = ask

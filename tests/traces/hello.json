@@ -31,11 +31,11 @@
     }
    ],
    "heap": {},
+   "ran": 1,
    "changed": {
     "f1.name": []
    },
-   "explain": "input() showed \"Your name? \" and read \"Rafi\" from your input. Now name is \"Rafi\".",
-   "ran": 1
+   "explain": "input() showed \"Your name? \" and read \"Rafi\" from your input. Now name is \"Rafi\"."
   },
   {
    "event": "end",
@@ -51,9 +51,9 @@
     }
    ],
    "heap": {},
+   "ran": 2,
    "changed": {},
-   "explain": "print writes Hi Rafi to the output.",
-   "ran": 2
+   "explain": "print writes Hi Rafi to the output."
   }
  ],
  "output": [
