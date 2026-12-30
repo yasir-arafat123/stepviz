@@ -1,0 +1,316 @@
+{
+ "code": "def average(xs):\n    total = sum(xs)\n    return total / len(xs)\n\nprint(average([4, 8]))\nprint(average([]))",
+ "stdin": "",
+ "limit": 2000,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 5,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 5,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.average": []
+   },
+   "explain": "Line 1 makes the function average. The code inside it does not run yet.",
+   "ran": 1,
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 5,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "average",
+     "line": 2,
+     "locals": {
+      "xs": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      4,
+      8
+     ]
+    }
+   },
+   "changed": {
+    "f2.xs": [],
+    "o1": []
+   },
+   "explain": "Line 5 calls average(xs=[4, 8]). A new box opens, and line 5 waits.",
+   "ran": 5
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 5,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "average",
+     "line": 3,
+     "locals": {
+      "xs": {
+       "ref": "o1"
+      },
+      "total": 12
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      4,
+      8
+     ]
+    }
+   },
+   "changed": {
+    "f2.total": []
+   },
+   "explain": "sum(xs) adds the items of [4, 8]. Now total is 12.",
+   "ran": 2,
+   "ask": "return"
+  },
+  {
+   "event": "return",
+   "line": 5,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 5,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "average",
+     "line": 3,
+     "locals": {
+      "xs": {
+       "ref": "o1"
+      },
+      "total": 12
+     }
+    }
+   ],
+   "returns": {
+    "num": "6.0"
+   },
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      4,
+      8
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "`total / len(xs)` is 12 / 2, so average(xs=[4, 8]) returns 6.0 to line 5.",
+   "ran": 3
+  },
+  {
+   "event": "line",
+   "line": 6,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "The call gave back 6.0. print writes 6.0 to the output.",
+   "ran": 5,
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f3",
+     "func": "average",
+     "line": 2,
+     "locals": {
+      "xs": {
+       "ref": "o2"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o2": {
+     "type": "list",
+     "items": []
+    }
+   },
+   "changed": {
+    "f3.xs": [],
+    "o2": []
+   },
+   "explain": "Line 6 calls average(xs=[]). A new box opens, and line 6 waits.",
+   "ran": 6
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f3",
+     "func": "average",
+     "line": 3,
+     "locals": {
+      "xs": {
+       "ref": "o2"
+      },
+      "total": 0
+     }
+    }
+   ],
+   "heap": {
+    "o2": {
+     "type": "list",
+     "items": []
+    }
+   },
+   "changed": {
+    "f3.total": []
+   },
+   "explain": "sum(xs) adds the items of []. Now total is 0.",
+   "ran": 2,
+   "ask": "return"
+  },
+  {
+   "event": "exception",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "average": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f3",
+     "func": "average",
+     "line": 3,
+     "locals": {
+      "xs": {
+       "ref": "o2"
+      },
+      "total": 0
+     }
+    }
+   ],
+   "heap": {
+    "o2": {
+     "type": "list",
+     "items": []
+    }
+   },
+   "changed": {},
+   "explain": "`total / len(xs)` is 0 / 0. Python cannot divide by zero. len(xs) is 0 because xs is empty.",
+   "ran": 3
+  }
+ ],
+ "output": [
+  {
+   "step": 5,
+   "kind": "print",
+   "text": "6.0\n"
+  }
+ ],
+ "end": {
+  "kind": "error",
+  "type": "ZeroDivisionError",
+  "message": "division by zero",
+  "line": 3
+ }
+}

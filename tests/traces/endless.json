@@ -1,0 +1,1031 @@
+{
+ "code": "n = 1\nwhile n > 0:\n    n = n + 1",
+ "stdin": "",
+ "limit": 50,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 1
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": []
+   },
+   "explain": "Now n is 1.",
+   "ran": 1,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 1
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 1 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 2
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     1
+    ]
+   },
+   "explain": "`n + 1` is 1 + 1. So n changes from 1 to 2.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 2
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 2 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 3
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     2
+    ]
+   },
+   "explain": "`n + 1` is 2 + 1. So n changes from 2 to 3.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 3
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 3 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 4
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     3
+    ]
+   },
+   "explain": "`n + 1` is 3 + 1. So n changes from 3 to 4.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 4
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 4 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 5
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     4
+    ]
+   },
+   "explain": "`n + 1` is 4 + 1. So n changes from 4 to 5.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 5
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 5 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 6
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     5
+    ]
+   },
+   "explain": "`n + 1` is 5 + 1. So n changes from 5 to 6.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 6
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 6 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 7
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     6
+    ]
+   },
+   "explain": "`n + 1` is 6 + 1. So n changes from 6 to 7.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 7
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 7 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 8
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     7
+    ]
+   },
+   "explain": "`n + 1` is 7 + 1. So n changes from 7 to 8.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 8
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 8 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 9
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     8
+    ]
+   },
+   "explain": "`n + 1` is 8 + 1. So n changes from 8 to 9.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 9
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 9 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 10
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     9
+    ]
+   },
+   "explain": "`n + 1` is 9 + 1. So n changes from 9 to 10.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 10
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 10 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 11
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     10
+    ]
+   },
+   "explain": "`n + 1` is 10 + 1. So n changes from 10 to 11.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 11
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 11 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 12
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     11
+    ]
+   },
+   "explain": "`n + 1` is 11 + 1. So n changes from 11 to 12.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 12
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 12 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 13
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     12
+    ]
+   },
+   "explain": "`n + 1` is 12 + 1. So n changes from 12 to 13.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 13
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 13 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 14
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     13
+    ]
+   },
+   "explain": "`n + 1` is 13 + 1. So n changes from 13 to 14.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 14
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 14 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 15
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     14
+    ]
+   },
+   "explain": "`n + 1` is 14 + 1. So n changes from 14 to 15.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 15
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 15 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 16
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     15
+    ]
+   },
+   "explain": "`n + 1` is 15 + 1. So n changes from 15 to 16.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 16
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 16 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 17
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     16
+    ]
+   },
+   "explain": "`n + 1` is 16 + 1. So n changes from 16 to 17.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 17
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 17 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 18
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     17
+    ]
+   },
+   "explain": "`n + 1` is 17 + 1. So n changes from 17 to 18.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 18
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 18 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 19
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     18
+    ]
+   },
+   "explain": "`n + 1` is 18 + 1. So n changes from 18 to 19.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 19
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 19 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 20
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     19
+    ]
+   },
+   "explain": "`n + 1` is 19 + 1. So n changes from 19 to 20.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 20
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 20 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 21
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     20
+    ]
+   },
+   "explain": "`n + 1` is 20 + 1. So n changes from 20 to 21.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 21
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 21 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 22
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     21
+    ]
+   },
+   "explain": "`n + 1` is 21 + 1. So n changes from 21 to 22.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 22
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 22 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 23
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     22
+    ]
+   },
+   "explain": "`n + 1` is 22 + 1. So n changes from 22 to 23.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 23
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 23 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 24
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     23
+    ]
+   },
+   "explain": "`n + 1` is 23 + 1. So n changes from 23 to 24.",
+   "ran": 3,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "n": 24
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {},
+   "explain": "`n > 0` is 24 > 0, which is True. The loop body runs.",
+   "ran": 2
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "n": 25
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.n": [
+     24
+    ]
+   },
+   "explain": "`n + 1` is 24 + 1. So n changes from 24 to 25.",
+   "ran": 3,
+   "ask": "loop"
+  }
+ ],
+ "output": [],
+ "end": {
+  "kind": "steps",
+  "line": 2
+ }
+}

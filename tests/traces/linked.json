@@ -1,0 +1,1556 @@
+{
+ "code": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\nhead = Node(10)\nhead.next = Node(20)\nhead.next.next = Node(30)\n\ncur = head\nwhile cur is not None:\n    print(cur.value)\n    cur = cur.next",
+ "stdin": "",
+ "limit": 2000,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 6,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "Node": {
+       "word": "class"
+      }
+     }
+    }
+   ],
+   "heap": {},
+   "changed": {
+    "f1.Node": []
+   },
+   "explain": "Line 1 makes the class Node. No Node object exists yet.",
+   "ran": 1,
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "Node": {
+       "word": "class"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "Node.__init__",
+     "line": 3,
+     "locals": {
+      "self": {
+       "ref": "o1"
+      },
+      "value": 10
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": []
+    }
+   },
+   "changed": {
+    "f2.self": [],
+    "f2.value": [],
+    "o1": []
+   },
+   "explain": "Line 6 makes a new Node object. __init__ runs to set it up, with value = 10.",
+   "ran": 6
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "Node": {
+       "word": "class"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "Node.__init__",
+     "line": 4,
+     "locals": {
+      "self": {
+       "ref": "o1"
+      },
+      "value": 10
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o1.value": []
+   },
+   "explain": "10 is saved in self.value.",
+   "ran": 3
+  },
+  {
+   "event": "return",
+   "line": 6,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "Node": {
+       "word": "class"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "Node.__init__",
+     "line": 4,
+     "locals": {
+      "self": {
+       "ref": "o1"
+      },
+      "value": 10
+     }
+    }
+   ],
+   "returns": null,
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o1.next": []
+   },
+   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 6 goes on.",
+   "ran": 4
+  },
+  {
+   "event": "line",
+   "line": 7,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 7,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "f1.head": []
+   },
+   "explain": "The new Node is ready. head points to it.",
+   "ran": 6,
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 7,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    },
+    {
+     "id": "f3",
+     "func": "Node.__init__",
+     "line": 3,
+     "locals": {
+      "self": {
+       "ref": "o2"
+      },
+      "value": 20
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": []
+    }
+   },
+   "changed": {
+    "f3.self": [],
+    "f3.value": [],
+    "o2": []
+   },
+   "explain": "Line 7 makes a new Node object. __init__ runs to set it up, with value = 20.",
+   "ran": 7
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 7,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    },
+    {
+     "id": "f3",
+     "func": "Node.__init__",
+     "line": 4,
+     "locals": {
+      "self": {
+       "ref": "o2"
+      },
+      "value": 20
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o2.value": []
+   },
+   "explain": "20 is saved in self.value.",
+   "ran": 3
+  },
+  {
+   "event": "return",
+   "line": 7,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 7,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    },
+    {
+     "id": "f3",
+     "func": "Node.__init__",
+     "line": 4,
+     "locals": {
+      "self": {
+       "ref": "o2"
+      },
+      "value": 20
+     }
+    }
+   ],
+   "returns": null,
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o2.next": []
+   },
+   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 7 goes on.",
+   "ran": 4
+  },
+  {
+   "event": "line",
+   "line": 8,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 8,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o1.next": [
+     null
+    ]
+   },
+   "explain": "The new Node is ready. head.next points to it.",
+   "ran": 7,
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 8,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    },
+    {
+     "id": "f4",
+     "func": "Node.__init__",
+     "line": 3,
+     "locals": {
+      "self": {
+       "ref": "o3"
+      },
+      "value": 30
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": []
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "f4.self": [],
+    "f4.value": [],
+    "o3": []
+   },
+   "explain": "Line 8 makes a new Node object. __init__ runs to set it up, with value = 30.",
+   "ran": 8
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 8,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    },
+    {
+     "id": "f4",
+     "func": "Node.__init__",
+     "line": 4,
+     "locals": {
+      "self": {
+       "ref": "o3"
+      },
+      "value": 30
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o3.value": []
+   },
+   "explain": "30 is saved in self.value.",
+   "ran": 3
+  },
+  {
+   "event": "return",
+   "line": 8,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 8,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    },
+    {
+     "id": "f4",
+     "func": "Node.__init__",
+     "line": 4,
+     "locals": {
+      "self": {
+       "ref": "o3"
+      },
+      "value": 30
+     }
+    }
+   ],
+   "returns": null,
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o3.next": []
+   },
+   "explain": "self.next is None for now, so this Node points to nothing. __init__ is finished, so line 8 goes on.",
+   "ran": 4
+  },
+  {
+   "event": "line",
+   "line": 10,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 10,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "o2.next": [
+     null
+    ]
+   },
+   "explain": "The new Node is ready. head.next.next points to it.",
+   "ran": 8
+  },
+  {
+   "event": "line",
+   "line": 11,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 11,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "f1.cur": []
+   },
+   "explain": "Line 10 does not make a copy. Now cur and head point to the same Node.",
+   "ran": 10,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 12,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 12,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs.",
+   "ran": 11
+  },
+  {
+   "event": "line",
+   "line": 13,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 13,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "print writes 10 to the output.",
+   "ran": 12
+  },
+  {
+   "event": "line",
+   "line": 11,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 11,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o2"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "f1.cur": [
+     {
+      "ref": "o1"
+     }
+    ]
+   },
+   "explain": "cur moves to the Node that cur.next pointed to.",
+   "ran": 13,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 12,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 12,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o2"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs.",
+   "ran": 11
+  },
+  {
+   "event": "line",
+   "line": 13,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 13,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o2"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "print writes 20 to the output.",
+   "ran": 12
+  },
+  {
+   "event": "line",
+   "line": 11,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 11,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o3"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "f1.cur": [
+     {
+      "ref": "o2"
+     }
+    ]
+   },
+   "explain": "cur moves to the Node that cur.next pointed to.",
+   "ran": 13,
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 12,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 12,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o3"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "cur is a Node object, so `cur is not None` is True. The loop body runs.",
+   "ran": 11
+  },
+  {
+   "event": "line",
+   "line": 13,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 13,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": {
+       "ref": "o3"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "print writes 30 to the output.",
+   "ran": 12
+  },
+  {
+   "event": "line",
+   "line": 11,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 11,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": null
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {
+    "f1.cur": [
+     {
+      "ref": "o3"
+     }
+    ]
+   },
+   "explain": "cur.next was None, so now cur is None.",
+   "ran": 13,
+   "ask": "loop"
+  },
+  {
+   "event": "end",
+   "line": null,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 11,
+     "locals": {
+      "Node": {
+       "word": "class"
+      },
+      "head": {
+       "ref": "o1"
+      },
+      "cur": null
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       10
+      ],
+      [
+       "next",
+       {
+        "ref": "o2"
+       }
+      ]
+     ]
+    },
+    "o2": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       20
+      ],
+      [
+       "next",
+       {
+        "ref": "o3"
+       }
+      ]
+     ]
+    },
+    "o3": {
+     "type": "Node",
+     "fields": [
+      [
+       "value",
+       30
+      ],
+      [
+       "next",
+       null
+      ]
+     ]
+    }
+   },
+   "changed": {},
+   "explain": "cur is None, so `cur is not None` is False. The loop ends.",
+   "ran": 11
+  }
+ ],
+ "output": [
+  {
+   "step": 16,
+   "kind": "print",
+   "text": "10\n"
+  },
+  {
+   "step": 19,
+   "kind": "print",
+   "text": "20\n"
+  },
+  {
+   "step": 22,
+   "kind": "print",
+   "text": "30\n"
+  }
+ ],
+ "end": {
+  "kind": "done"
+ }
+}
