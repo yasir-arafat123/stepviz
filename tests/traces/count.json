@@ -1,0 +1,475 @@
+{
+ "code": "words = [\"tea\", \"rice\", \"tea\"]\ncount = {}\nfor w in words:\n    count[w] = count.get(w, 0) + 1\nprint(count)",
+ "stdin": "",
+ "limit": 2000,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    }
+   },
+   "ran": 1,
+   "changed": {
+    "f1.words": [],
+    "o1": []
+   },
+   "explain": "Line 1 makes a new list, ['tea', 'rice', 'tea']. The name words points to it."
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": []
+    }
+   },
+   "ran": 2,
+   "changed": {
+    "f1.count": [],
+    "o2": []
+   },
+   "explain": "Line 2 makes a new empty dictionary. The name count points to it.",
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 4,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "tea"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": []
+    }
+   },
+   "ran": 3,
+   "changed": {
+    "f1.w": []
+   },
+   "explain": "Line 3 takes the next item from words. Now w is \"tea\"."
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "tea"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": [
+      [
+       "tea",
+       1
+      ]
+     ]
+    }
+   },
+   "ran": 4,
+   "changed": {
+    "o2.\"tea\"": []
+   },
+   "explain": "\"tea\" was not in count. It is added with the value 1.",
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 4,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "rice"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": [
+      [
+       "tea",
+       1
+      ]
+     ]
+    }
+   },
+   "ran": 3,
+   "changed": {
+    "f1.w": [
+     "tea"
+    ]
+   },
+   "explain": "Line 3 takes the next item from words. Now w is \"rice\"."
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "rice"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": [
+      [
+       "tea",
+       1
+      ],
+      [
+       "rice",
+       1
+      ]
+     ]
+    }
+   },
+   "ran": 4,
+   "changed": {
+    "o2.\"rice\"": []
+   },
+   "explain": "\"rice\" was not in count. It is added with the value 1.",
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 4,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "tea"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": [
+      [
+       "tea",
+       1
+      ],
+      [
+       "rice",
+       1
+      ]
+     ]
+    }
+   },
+   "ran": 3,
+   "changed": {
+    "f1.w": [
+     "rice"
+    ]
+   },
+   "explain": "Line 3 takes the next item from words. Now w is \"tea\"."
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "tea"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": [
+      [
+       "tea",
+       2
+      ],
+      [
+       "rice",
+       1
+      ]
+     ]
+    }
+   },
+   "ran": 4,
+   "changed": {
+    "o2.\"tea\"": [
+     1
+    ]
+   },
+   "explain": "\"tea\" is already in count. Its value changes from 1 to 2.",
+   "ask": "loop"
+  },
+  {
+   "event": "line",
+   "line": 5,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 5,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "tea"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": [
+      [
+       "tea",
+       2
+      ],
+      [
+       "rice",
+       1
+      ]
+     ]
+    }
+   },
+   "ran": 3,
+   "changed": {},
+   "explain": "There is no next item in words, so this loop ends."
+  },
+  {
+   "event": "end",
+   "line": null,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 5,
+     "locals": {
+      "words": {
+       "ref": "o1"
+      },
+      "count": {
+       "ref": "o2"
+      },
+      "w": "tea"
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      "tea",
+      "rice",
+      "tea"
+     ]
+    },
+    "o2": {
+     "type": "dict",
+     "rows": [
+      [
+       "tea",
+       2
+      ],
+      [
+       "rice",
+       1
+      ]
+     ]
+    }
+   },
+   "ran": 5,
+   "changed": {},
+   "explain": "print writes {'tea': 2, 'rice': 1} to the output."
+  }
+ ],
+ "output": [
+  {
+   "step": 10,
+   "kind": "print",
+   "text": "{'tea': 2, 'rice': 1}\n"
+  }
+ ],
+ "end": {
+  "kind": "done"
+ }
+}

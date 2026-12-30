@@ -1,0 +1,598 @@
+{
+ "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)\n\nresult = fact(4)\nprint(result)",
+ "stdin": "",
+ "limit": 2000,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 6,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 1,
+   "changed": {
+    "f1.fact": []
+   },
+   "explain": "Line 1 makes the function fact. The code inside it does not run yet.",
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 2,
+     "locals": {
+      "n": 4
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 6,
+   "changed": {
+    "f2.n": []
+   },
+   "explain": "Line 6 calls fact(n=4). A new box opens, and line 6 waits.",
+   "ask": "if"
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 2,
+   "changed": {},
+   "explain": "`n == 1` is 4 == 1, which is False. So line 3 will be skipped.",
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 2,
+     "locals": {
+      "n": 3
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 4,
+   "changed": {
+    "f3.n": []
+   },
+   "explain": "Line 4 calls fact(n=3). A new box opens, and line 4 waits.",
+   "ask": "if"
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 2,
+   "changed": {},
+   "explain": "`n == 1` is 3 == 1, which is False. So line 3 will be skipped.",
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    },
+    {
+     "id": "f4",
+     "func": "fact",
+     "line": 2,
+     "locals": {
+      "n": 2
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 4,
+   "changed": {
+    "f4.n": []
+   },
+   "explain": "Line 4 calls fact(n=2). A new box opens, and line 4 waits.",
+   "ask": "if"
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    },
+    {
+     "id": "f4",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 2
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 2,
+   "changed": {},
+   "explain": "`n == 1` is 2 == 1, which is False. So line 3 will be skipped.",
+   "ask": "call"
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    },
+    {
+     "id": "f4",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 2
+     }
+    },
+    {
+     "id": "f5",
+     "func": "fact",
+     "line": 2,
+     "locals": {
+      "n": 1
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 4,
+   "changed": {
+    "f5.n": []
+   },
+   "explain": "Line 4 calls fact(n=1). A new box opens, and line 4 waits.",
+   "ask": "if"
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    },
+    {
+     "id": "f4",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 2
+     }
+    },
+    {
+     "id": "f5",
+     "func": "fact",
+     "line": 3,
+     "locals": {
+      "n": 1
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 2,
+   "changed": {},
+   "explain": "`n == 1` is 1 == 1, which is True. So line 3 will run.",
+   "ask": "return"
+  },
+  {
+   "event": "return",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    },
+    {
+     "id": "f4",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 2
+     }
+    },
+    {
+     "id": "f5",
+     "func": "fact",
+     "line": 3,
+     "locals": {
+      "n": 1
+     }
+    }
+   ],
+   "returns": 1,
+   "heap": {},
+   "ran": 3,
+   "changed": {},
+   "explain": "fact(n=1) returns 1 to line 4."
+  },
+  {
+   "event": "return",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    },
+    {
+     "id": "f4",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 2
+     }
+    }
+   ],
+   "returns": 2,
+   "heap": {},
+   "ran": 4,
+   "changed": {},
+   "explain": "The call gave back 1. `n * fact(n - 1)` is 2 * 1, so fact(n=2) returns 2 to line 4."
+  },
+  {
+   "event": "return",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    },
+    {
+     "id": "f3",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 3
+     }
+    }
+   ],
+   "returns": 6,
+   "heap": {},
+   "ran": 4,
+   "changed": {},
+   "explain": "The call gave back 2. `n * fact(n - 1)` is 3 * 2, so fact(n=3) returns 6 to line 4."
+  },
+  {
+   "event": "return",
+   "line": 6,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 6,
+     "locals": {
+      "fact": {
+       "word": "function"
+      }
+     }
+    },
+    {
+     "id": "f2",
+     "func": "fact",
+     "line": 4,
+     "locals": {
+      "n": 4
+     }
+    }
+   ],
+   "returns": 24,
+   "heap": {},
+   "ran": 4,
+   "changed": {},
+   "explain": "The call gave back 6. `n * fact(n - 1)` is 4 * 6, so fact(n=4) returns 24 to line 6."
+  },
+  {
+   "event": "line",
+   "line": 7,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 7,
+     "locals": {
+      "fact": {
+       "word": "function"
+      },
+      "result": 24
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 6,
+   "changed": {
+    "f1.result": []
+   },
+   "explain": "The call gave back 24. Now result is 24."
+  },
+  {
+   "event": "end",
+   "line": null,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 7,
+     "locals": {
+      "fact": {
+       "word": "function"
+      },
+      "result": 24
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 7,
+   "changed": {},
+   "explain": "print writes 24 to the output."
+  }
+ ],
+ "output": [
+  {
+   "step": 15,
+   "kind": "print",
+   "text": "24\n"
+  }
+ ],
+ "end": {
+  "kind": "done"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "code": "a = [1, 2]\nb = a\nb.append(3)",
+ "stdin": "",
+ "limit": 2000,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "a": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      1,
+      2
+     ]
+    }
+   },
+   "ran": 1,
+   "changed": {
+    "f1.a": [],
+    "o1": []
+   },
+   "explain": "Line 1 makes a new list, [1, 2]. The name a points to it."
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "a": {
+       "ref": "o1"
+      },
+      "b": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      1,
+      2
+     ]
+    }
+   },
+   "ran": 2,
+   "changed": {
+    "f1.b": []
+   },
+   "explain": "Line 2 does not make a copy. Now b and a point to the same list."
+  },
+  {
+   "event": "end",
+   "line": null,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "a": {
+       "ref": "o1"
+      },
+      "b": {
+       "ref": "o1"
+      }
+     }
+    }
+   ],
+   "heap": {
+    "o1": {
+     "type": "list",
+     "items": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "ran": 3,
+   "changed": {
+    "o1.2": []
+   },
+   "explain": "Line 3 adds 3 to the end of the list. This also changes a, because a and b are the same list."
+  }
+ ],
+ "output": [],
+ "end": {
+  "kind": "done"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "code": "first = input(\"First name? \")\nlast = input(\"Last name? \")\nprint(first, last)",
+ "stdin": "Rafi",
+ "limit": 2000,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "first": "Rafi"
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 1,
+   "changed": {
+    "f1.first": []
+   },
+   "explain": "input() showed \"First name? \" and read \"Rafi\" from your input. Now first is \"Rafi\"."
+  },
+  {
+   "event": "exception",
+   "line": 2,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 2,
+     "locals": {
+      "first": "Rafi"
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 2,
+   "changed": {},
+   "explain": "Line 2 asks for input, but your input has no lines left."
+  }
+ ],
+ "output": [
+  {
+   "step": 1,
+   "kind": "print",
+   "text": "First name? "
+  },
+  {
+   "step": 1,
+   "kind": "typed",
+   "text": "Rafi\n"
+  },
+  {
+   "step": 2,
+   "kind": "print",
+   "text": "Last name? "
+  }
+ ],
+ "end": {
+  "kind": "error",
+  "type": "EOFError",
+  "message": "EOF when reading a line",
+  "line": 2
+ }
+}

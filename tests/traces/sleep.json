@@ -1,0 +1,74 @@
+{
+ "code": "import time\n\nprint(\"Waiting...\")\ntime.sleep(60)\nprint(\"Done\")",
+ "stdin": "",
+ "limit": 2000,
+ "steps": [
+  {
+   "event": "line",
+   "line": 1,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 1,
+     "locals": {}
+    }
+   ],
+   "heap": {},
+   "explain": "Nothing has run yet. The yellow line runs first."
+  },
+  {
+   "event": "line",
+   "line": 3,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 3,
+     "locals": {
+      "time": {
+       "word": "module"
+      }
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 1,
+   "changed": {
+    "f1.time": []
+   },
+   "explain": "Line 1 loads the time module."
+  },
+  {
+   "event": "line",
+   "line": 4,
+   "frames": [
+    {
+     "id": "f1",
+     "func": "Main program",
+     "line": 4,
+     "locals": {
+      "time": {
+       "word": "module"
+      }
+     }
+    }
+   ],
+   "heap": {},
+   "ran": 3,
+   "changed": {},
+   "explain": "print writes Waiting... to the output."
+  }
+ ],
+ "output": [
+  {
+   "step": 2,
+   "kind": "print",
+   "text": "Waiting...\n"
+  }
+ ],
+ "end": {
+  "kind": "time",
+  "line": 4
+ }
+}

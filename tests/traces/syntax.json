@@ -1,0 +1,13 @@
+{
+ "code": "age = 17\nif age >= 18\n    print(\"adult\")",
+ "stdin": "",
+ "limit": 2000,
+ "steps": [],
+ "output": [],
+ "end": {
+  "kind": "syntax",
+  "type": "SyntaxError",
+  "message": "expected ':'",
+  "line": 2
+ }
+}
