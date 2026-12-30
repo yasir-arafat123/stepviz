@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code visualizer task list</title>
+<style>
+:root{
+  --desk:#e6ebf4; --sheet:#ffffff; --ink:#1a2342; --soft:#526080; --rule:#c6cfe2;
+  --now:#ffe26a; --now-ink:#2b2400; --done:#17724c; --trap:#ab2418; --trap-bg:#fbecea; --link:#2647b8; --code-bg:#f0f3fa;
+  --head:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,Menlo,monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --desk:#161d33; --sheet:#1f2843; --ink:#e8ecf8; --soft:#a5b1d0; --rule:#3a4668;
+    --now:#f2cf4a; --now-ink:#221c00; --done:#6fd3a4; --trap:#ff9d90; --trap-bg:#3b2632; --link:#9db4ff; --code-bg:#18203a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 80px}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:40px}
+h2{font-size:28px;margin-bottom:8px}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--link)}
+code,pre{font-family:var(--mono);font-size:.875em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:3px}
+pre{background:var(--code-bg);padding:12px 14px;margin:8px 0 12px;overflow-x:auto;line-height:1.5;border-left:3px solid var(--rule)}
+pre code{background:none;padding:0;font-size:1em}
+button{font:600 15px var(--body);color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);border-radius:4px;padding:7px 16px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+section{margin-top:56px}
+.lead{font-size:18px;margin-top:12px}
+
+/* demo */
+.demo{background:var(--sheet);border:1.5px solid var(--ink);margin-top:28px;display:grid;grid-template-columns:minmax(220px,1fr) 1.5fr}
+.demo-code{padding:20px 0;border-right:1.5px solid var(--rule);font:17px/2 var(--mono)}
+.demo-code div{display:flex;padding-right:16px}
+.demo-code .n{width:52px;text-align:right;padding-right:14px;color:var(--soft);flex:none}
+.demo-code .on{background:var(--now);color:var(--now-ink)}
+.demo-code .on .n{color:var(--now-ink)}
+.demo-pic{padding:12px}
+.demo-pic svg{width:100%;height:auto;display:block}
+.demo-pic text{fill:var(--ink);font-family:var(--mono);font-size:17px}
+.demo-pic .cap{fill:var(--soft);font-family:var(--body);font-size:14px}
+.demo-pic rect{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5}
+.demo-pic .new{fill:var(--now)}
+.demo-pic .newt{fill:var(--now-ink)}
+.demo-pic path{stroke:var(--link);stroke-width:2;fill:none}
+.demo-foot{grid-column:1/-1;border-top:1.5px solid var(--rule);padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.demo-foot p{margin:0;max-width:none;flex:1 1 300px;min-height:3.1em;display:flex;align-items:center}
+.demo-foot .btns{display:flex;gap:8px}
+
+/* tasks */
+.board{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.stack{position:sticky;top:20px}
+.stack a{display:block;text-decoration:none;color:var(--ink);background:var(--sheet);border:1.5px solid var(--rule);padding:9px 12px;margin-bottom:-1.5px}
+.stack a b{font-family:var(--head);font-weight:600;display:block}
+.stack a span{color:var(--soft);font-size:14px}
+.stack a.here{background:var(--now);border-color:var(--ink);position:relative;color:var(--now-ink)}
+.stack a.here span{color:var(--now-ink)}
+.stack a.full span{color:var(--done);font-weight:600}
+.phase{margin-bottom:32px;scroll-margin-top:16px}
+.phase>p{color:var(--soft);margin:4px 0 10px}
+.task{display:grid;grid-template-columns:44px 30px minmax(0,1fr);background:var(--sheet);border:1.5px solid var(--rule);margin-bottom:-1.5px;scroll-margin-top:16px}
+.task .num{font:15px/1 var(--mono);color:var(--soft);text-align:right;padding:17px 8px 0 0}
+.task input{width:19px;height:19px;margin:14px 0 0 4px;accent-color:var(--done);cursor:pointer}
+.task summary{cursor:pointer;padding:12px 16px 12px 8px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.task summary::-webkit-details-marker{display:none}
+.task summary::after{content:"Open";font-weight:400;font-size:14px;color:var(--soft);flex:none}
+.task details[open] summary::after{content:"Close"}
+.task.done summary>span{color:var(--soft);text-decoration:line-through}
+.task.now{border-color:var(--ink);position:relative;z-index:1}
+.task.now .num,.task.now .tick,.task.now summary{background:var(--now);color:var(--now-ink)}
+.task.now summary::after{color:var(--now-ink)}
+.task.now .num::before{content:"\25B6\00a0"}
+.more{padding:12px 16px 8px 8px}
+.more ul{margin:0 0 12px;padding-left:20px}
+.more li{margin-bottom:4px;max-width:70ch}
+.more h4{margin:0 0 4px;font-size:15px}
+.ok{color:var(--done)}
+.trap{background:var(--trap-bg);border-left:3px solid var(--trap);padding:10px 14px;margin:0 0 12px;max-width:74ch}
+.trap b{color:var(--trap)}
+
+.read{border-left:3px solid var(--link);padding:2px 14px;margin:0 0 12px;max-width:74ch}
+.phase.later .task{border-style:dashed}
+
+/* tables */
+.scroll{overflow-x:auto;background:var(--sheet);border:1.5px solid var(--rule);margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-size:15px;border-bottom:1.5px solid var(--ink)}
+tr.grp td{background:var(--code-bg);font-family:var(--head);font-weight:600;font-size:17px}
+.pick td{background:var(--now);color:var(--now-ink)}
+.tree{background:var(--sheet);border:1.5px solid var(--rule);border-left:3px solid var(--ink)}
+
+@media (max-width:760px){
+  .wrap{padding:20px 14px 60px}
+  h1{font-size:31px}
+  .demo{grid-template-columns:1fr}
+  .demo-code{border-right:0;border-bottom:1.5px solid var(--rule);padding:12px 0}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .stack{position:static;display:grid;grid-template-columns:1fr 1fr;gap:1.5px}
+  .task{grid-template-columns:38px 28px minmax(0,1fr)}
+  .task summary::after{content:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Build your offline code visualizer</h1>
+  <p class="lead">Paste Python, click Run, step through it, and read why each step happened. This is the plan for version 1. Click Next below to see what you are building.</p>
+</header>
+
+<div class="demo" aria-label="Example of the finished screen">
+  <div class="demo-code" id="dcode"></div>
+  <div class="demo-pic">
+    <svg viewBox="0 0 520 210" role="img" aria-labelledby="dtext">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--link);stroke:none"/></marker></defs>
+      <text class="cap" x="20" y="26">Names</text><text class="cap" x="270" y="26">Objects in memory</text>
+      <g id="dpic"></g>
+    </svg>
+  </div>
+  <div class="demo-foot">
+    <p id="dtext" aria-live="polite"></p>
+    <div class="btns"><button id="dback">Back</button><button id="dnext">Next</button></div>
+  </div>
+</div>
+<p style="margin-top:10px;color:var(--soft)">This demo has 4 fixed steps. Your tool must do the same for any small Python program.</p>
+
+<section id="tasks">
+  <h2>Tasks</h2>
+  <p>Do them in order. The yellow line is your next task. The first 16 tasks are version 1. Tick a task only when its "Done when" test passes. Ticks are saved in this browser.</p>
+  <div class="board">
+    <nav class="stack" id="stack" aria-label="Phases"></nav>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="tool">
+  <h2>What type of tool to build</h2>
+  <p>A small web app that runs on your own PC. Not a VS Code extension, and not a full-stack site with accounts and hosting.</p>
+  <div class="scroll"><table>
+    <tr><th>Type</th><th>Good</th><th>Bad</th><th>Decision</th></tr>
+    <tr class="pick"><td><b>Local web app</b><br>FastAPI and one HTML page at 127.0.0.1</td><td>Real Python. Works offline. A saved trace makes going back and jumping easy. Python Tutor also works from a saved trace.</td><td>You must start it with one command.</td><td><b>Build this</b></td></tr>
+    <tr><td>VS Code extension</td><td>Lives next to your code.</td><td>Of the 4 extensions in your list, 2 only draw the code and never run it. The other 2 need a paused debugger, so they show the present moment, not a saved history.</td><td>Maybe later. It can show the same page.</td></tr>
+    <tr><td>Full-stack website with users and a database</td><td>Easy to share.</td><td>It runs strangers' code on your server, so you need a real sandbox. It is not offline. Cubemate, CodeFlovio and Staying all have paid plans.</td><td>No</td></tr>
+    <tr><td>One HTML file opened directly</td><td>No server.</td><td>A page opened from a file cannot run Python offline.</td><td>Does not work</td></tr>
+  </table></div>
+  <pre class="tree"><code>codeviz/
+├── tracer.py        runs the code, writes one JSON line per step
+├── explain.py       turns one step into one plain sentence
+├── server.py        GET / gives the page, POST /run gives the steps
+├── static/
+│   └── index.html   editor, player, frames, objects, arrows
+├── examples/        aliasing.py, factorial.py, bubble_sort.py ...
+├── tests/           saved correct traces
+└── TRACE.md         the trace format, written down</code></pre>
+</section>
+
+<section id="features">
+  <h2>Features, and how each one looks</h2>
+  <p>Your tool should win at one thing: a true explanation of every step, offline, with a "guess first" mode. Everything else only has to be good enough.</p>
+  <div class="scroll"><table id="ftable"><tr><th style="width:26%">Feature</th><th>How it looks on screen</th><th style="width:27%">Idea comes from</th></tr></table></div>
+</section>
+
+<section id="sites">
+  <h2>What the 16 websites taught us</h2>
+  <p>Seven of the 16 have a source repository, and one of those is only probably official. Python Tutor and Galles have usable copies made by other people. The other seven have none that could be found.</p>
+  <p>MIT, BSD and FreeBSD code can be reused if you keep the copyright notice. For GPL and closed tools, take the idea and write your own code.</p>
+  <div class="scroll"><table style="min-width:960px"><tr><th style="width:15%">Site</th><th style="width:26%">How it shows things</th><th style="width:19%">What you take</th><th style="width:25%">GitHub</th><th>Licence</th></tr><tr class="grp"><td colspan="5">Build on these ideas</td></tr><tr><td><a href="https://pythontutor.com/"><b>Python Tutor</b></a></td><td>Frames on the left, objects on the right, arrows between. Slider under the code.</td><td>Your base screen</td><td>Original removed in 2020. Fork: <a href="https://github.com/kstevensgrp/ucd-codetrace">kstevensgrp/ucd-codetrace</a></td><td>MIT (2020 code)</td></tr><tr><td><a href="https://thonny.org/"><b>Thonny</b></a></td><td>Replaces part of a line with its value. Opens one window per function call.</td><td>Steps inside one line, later</td><td><a href="https://github.com/thonny/thonny">thonny/thonny</a></td><td>MIT</td></tr><tr><td><a href="https://www.codevisualizer.app/playground"><b>codevisualizer.app</b></a></td><td>Panels for call stack, variables, breakpoints and console. Speed 0.5x to 4x.</td><td>Click a line to jump</td><td>None found</td><td>Says MIT, no code shown</td></tr><tr><td><a href="https://staying.fun/en"><b>Staying</b></a></td><td>Moves smoothly from one step to the next. Draws lists, trees and maps by itself.</td><td>Return badge, from user complaints</td><td>None found</td><td>Closed</td></tr><tr><td><a href="https://visualgo.net/en/list?slide=3"><b>VisuAlgo</b></a></td><td>Boxes and arrows, with the current pseudocode line lit. Fixed algorithms only.</td><td>Pointer names under cells</td><td>None found</td><td>Closed, forks not allowed</td></tr><tr><td><a href="https://csvistool.com/BFS"><b>csvistool</b></a></td><td>Queue as a row, visited nodes coloured. Fixed algorithms only.</td><td>Queue row</td><td><a href="https://github.com/csvistool/visualization-tool">csvistool/visualization-tool</a></td><td>FreeBSD</td></tr><tr><td><a href="https://www.cs.usfca.edu/~galles/visualization/Search.html"><b>Galles, USFCA</b></a></td><td>Controls at the bottom: play, step back, speed. Fixed algorithms only.</td><td>How undo works, in AnimationMain.js</td><td>No official one. Copy: <a href="https://github.com/Kouni/visualizations">Kouni/visualizations</a></td><td>FreeBSD</td></tr><tr><td><a href="https://learncodevisually.com/visual-labs.html?lang=en&amp;code=python&amp;topic=computers"><b>LearnCodeVisually</b></a></td><td>Asks you to predict, then shows the step. The steps are prepared, not real runs.</td><td>Guess first, then reveal</td><td><a href="https://github.com/zk222ac001/learncodewithvisually">zk222ac001/learncodewithvisually</a> (probably official)</td><td>MIT</td></tr><tr class="grp"><td colspan="5">One small idea each</td></tr><tr><td><a href="https://marketplace.visualstudio.com/items?itemName=hediet.debug-visualizer"><b>Debug Visualizer</b></a></td><td>Watch panel that draws a value as graph, table or tree.</td><td>One data format for all pictures</td><td><a href="https://github.com/hediet/vscode-debug-visualizer">hediet/vscode-debug-visualizer</a></td><td>GPL-3.0: ideas only</td></tr><tr><td><a href="https://open-vsx.org/extension/NisargShah/python-debug-visualizer"><b>Python Debug Visualizer</b></a></td><td>Tables and JSON trees while the debugger is paused.</td><td>Search in big values, later</td><td>None found</td><td>MIT on its listing</td></tr><tr><td><a href="https://github.com/spyder-ide/spyder"><b>Spyder</b></a></td><td>Variable table: name, type, size, value.</td><td>Show the type next to a value</td><td><a href="https://github.com/spyder-ide/spyder">spyder-ide/spyder</a></td><td>MIT</td></tr><tr><td><a href="https://www.codeflovio.com/editor"><b>CodeFlovio</b></a></td><td>Editor and flowchart. The current box lights up.</td><td>None for now</td><td>None found</td><td>Closed, paid plans</td></tr><tr><td><a href="https://github.com/DucPhamNgoc08/CodeVisualizer"><b>CodeVisualizer</b></a></td><td>Flowchart. Click a box to go to its code line. Does not run code.</td><td>None for now</td><td><a href="https://github.com/DucPhamNgoc08/CodeVisualizer">DucPhamNgoc08/CodeVisualizer</a></td><td>MIT</td></tr><tr class="grp"><td colspan="5">Nothing to use</td></tr><tr><td><a href="https://marketplace.visualstudio.com/items?itemName=SirilGanjai.code-visualizer"><b>Code Visualizer</b></a></td><td>Map of which function calls which. Does not run code.</td><td>None</td><td><a href="https://github.com/Ganjai-Labs/code-visualizer">Ganjai-Labs/code-visualizer</a></td><td>MIT</td></tr><tr><td><a href="https://cubemate.ai/"><b>Cubemate</b></a></td><td>AI chat with a cloud code runner. No step view found.</td><td>None</td><td>None found</td><td>Closed, sign-in</td></tr><tr><td><a href="https://www.hackerearth.com/practice/algorithms/sorting/quick-sort/practice-problems/algorithm/card-game-1-44e9f4e7/"><b>HackerEarth</b></a></td><td>A practice problem. It is not a visualizer.</td><td>None</td><td>None found</td><td>Closed</td></tr></table></div>
+  <p style="margin-top:14px">Limit: most of these pages were read through search results and code, not by using the live tools. Before task 10, spend 20 minutes in Python Tutor and codevisualizer.app with the shared list program.</p>
+</section>
+
+</div>
+
+<script>
+/* ---------- demo ---------- */
+const CODE = ["a = [1, 2]", "b = a", "b.append(3)"];
+const DEMO = [
+  {line:1, names:[],        items:null,    text:"Nothing has run yet. Line 1 is next."},
+  {line:2, names:["a"],     items:[1,2],   text:"Line 1 made a list. The name a points to it.", fresh:["a"]},
+  {line:3, names:["a","b"], items:[1,2],   text:"Line 2 did not copy the list. Now a and b point to the same list.", fresh:["b"]},
+  {line:0, names:["a","b"], items:[1,2,3], text:"b.append(3) changed the one shared list. So a also shows 3 now.", freshItem:2}
+];
+let d = 0;
+const $ = id => document.getElementById(id);
+function drawDemo(){
+  const s = DEMO[d];
+  $("dcode").innerHTML = CODE.map((c,i)=>`<div class="${s.line===i+1?"on":""}"><span class="n">${i+1}</span><span>${c}</span></div>`).join("");
+  let g = "";
+  s.names.forEach((n,i)=>{
+    const y = 50 + i*70, f = (s.fresh||[]).includes(n);
+    g += `<rect x="20" y="${y}" width="90" height="46" class="${f?"new":""}"/><text x="58" y="${y+29}" class="${f?"newt":""}">${n}</text>`;
+    g += `<path d="M110 ${y+23} C 180 ${y+23}, 200 108, 266 108" marker-end="url(#ah)"/>`;
+  });
+  if(s.items){
+    g += `<text class="cap" x="270" y="76">list</text>`;
+    s.items.forEach((v,i)=>{ const f=s.freshItem===i;
+      g += `<rect x="${270+i*56}" y="85" width="56" height="46" class="${f?"new":""}"/><text x="${293+i*56}" y="114" class="${f?"newt":""}">${v}</text><text class="cap" x="${294+i*56}" y="150">${i}</text>`; });
+  }
+  $("dpic").innerHTML = g;
+  $("dtext").textContent = s.text;
+  $("dback").disabled = d===0; $("dnext").disabled = d===DEMO.length-1;
+}
+$("dback").onclick = ()=>{ d--; drawDemo(); };
+$("dnext").onclick = ()=>{ d++; drawDemo(); };
+
+/* ---------- tasks ---------- */
+const PHASES = [
+ {name:"Record the program", why:"No screen yet. If the trace is wrong, every picture is wrong.", tasks:[
+  {id:"t1", t:"Trace the 3-line list program in the terminal",
+   todo:["Make a folder <code>codeviz</code> and a file <code>tracer.py</code>.","Type this starter yourself and run it. I ran it on Python 3.13 and it works."],
+   code:`import sys
+
+CODE = "a = [1, 2]\\nb = a\\nb.append(3)\\n"
+
+def on_event(frame, event, arg):
+    if frame.f_code.co_filename != "&lt;user&gt;":
+        return None                      # skip library code
+    names = {k: v for k, v in frame.f_locals.items() if not k.startswith("__")}
+    print(event, frame.f_lineno, {k: (id(v), repr(v)) for k, v in names.items()})
+    return on_event
+
+program = compile(CODE, "&lt;user&gt;", "exec")
+sys.settrace(on_event)
+try:
+    exec(program, {"__name__": "__main__"})
+finally:
+    sys.settrace(None)`,
+   done:"You see 5 events. In the last one, <code>a</code> and <code>b</code> have the same id and both show <code>[1, 2, 3]</code>.",
+   trap:"The <code>line</code> event fires <b>before</b> the line runs. So the result of line 3 shows up only in the next event. If you forget this, every explanation will be one step late."},
+  {id:"t2", t:"Give every object a stable short id",
+   todo:["Change the output to JSON. Numbers, strings, True, False and None stay as plain values.","Everything else becomes <code>{\"ref\": \"o1\"}</code>, and the object itself goes into <code>heap</code>.","Support list, tuple, dict, set, and your own classes. Show the first 20 items, then the number left."],
+   read:"<a href=\"https://github.com/kstevensgrp/ucd-codetrace/blob/HEAD/site/pg_encoder.py#L269\">pg_encoder.py</a>, the <code>encode</code> function. See how Python Tutor turns objects into numbered refs. MIT licence.",
+   done:"A linked list of 3 <code>Node</code> objects gives 3 heap entries, joined by refs. A list that contains itself does not crash the tracer.",
+   trap:"Python reuses ids after an object dies. In my test, 3 different lists all got the id <code>o1</code>. Fix: keep every seen object in a list until the run ends. Also, do not call <code>repr()</code> on the user's own classes, because that runs their code and can print or change things."},
+  {id:"t3", t:"Record function calls and return values",
+   todo:["Save the full stack of frames on each step, not only the current one.","Give each call its own frame id.","Save the value on each <code>return</code> event."],
+   done:"<code>fact(4)</code> shows 5 frames at the deepest step: the main program and 4 calls. The returns are 1, 2, 6, 24."},
+  {id:"t4", t:"Stop endless programs and keep the steps",
+   todo:["Stop after 2,000 steps, and let the user change that number.","Run the tracer in a separate process, and kill it after 5 seconds.","Write each step to a temp file as one JSON line, as soon as it happens."],
+   read:"<a href=\"https://github.com/kstevensgrp/ucd-codetrace/blob/HEAD/site/pg_logger.py#L1372\">pg_logger.py, line 1372</a>. See how Python Tutor stops at 1,000 steps and keeps the earlier ones. MIT licence.",
+   done:"<code>while True: pass</code> and <code>time.sleep(60)</code> both stop within about 5 seconds, and you can still read the steps recorded before the stop.",
+   trap:"A step limit alone is not safe. Code with <code>except BaseException</code> can swallow your stop signal. In my test it hung for 2 of 6 limits, and only the clock stopped it. And if you send all the JSON at the end, killing the process loses everything."},
+  {id:"t5", t:"Handle print, input and errors",
+   todo:["Catch printed text for each step, separate from your own JSON.","Feed <code>input()</code> from text given before the run.","Record the error type, message and line."],
+   done:"<code>input()</code> with the text Rafi prints <code>Hi Rafi</code>. <code>print(1/0)</code> records <code>ZeroDivisionError</code> on line 1. Asking for more input than given shows a clear message."},
+  {id:"t6", t:"Lock the format with tests",
+   todo:["Save correct traces for 7 programs: shared list, factorial, endless loop, input, error, bubble sort, linked list.","Write <code>pytest</code> tests that compare new traces with the saved ones.","Write <code>TRACE.md</code>: one page that explains each field."],
+   done:"<code>pytest</code> is green. From now on, any new language only has to write this same format."}
+ ]},
+ {name:"Show it on a page", why:"Make it ugly but working from end to end. Then improve the picture.", tasks:[
+  {id:"t7", t:"Connect the tracer to a page",
+   todo:["Write <code>server.py</code> with <code>GET /</code> and <code>POST /run</code>.","Start it on <code>127.0.0.1</code> only.","The page has a code box, an input box, a Run button, and the raw steps as text."],
+   done:"You paste code, click Run and see the steps. A request with a fake host name gets error 400.",
+   trap:"This server runs any code it receives, so other websites must not reach it. Add <code>TrustedHostMiddleware</code> with only <code>127.0.0.1</code> and <code>localhost</code>. Without it, my test request with a fake host was accepted. Never turn on CORS for all sites. Use a normal <code>def run()</code> with <code>subprocess.run</code>, which is the simplest option on Windows."},
+  {id:"t8", t:"Add the step player",
+   todo:["Show the code with line numbers, and mark the line that runs next.","Add Back, Next, a slider, and the left and right arrow keys.","Click a line number to jump to the next step where that line runs. This is one search over the saved steps."],
+   done:"On bubble sort, going to step 30, back to 10, and forward to 30 shows the same screen both times. Clicking the swap line again and again visits every swap, then stops with a message."},
+  {id:"t9", t:"Draw frames, output and errors",
+   todo:["One box per function call, with its names and values inside.","A panel for printed text.","A red bar for errors, next to the line that failed."],
+   done:"In <code>fact(4)</code> the boxes open one by one, then close in the opposite order."},
+  {id:"t10", t:"Draw objects and arrows",
+   todo:["Use plain HTML boxes for objects, and one SVG layer on top for arrows.","Keep each object in the same place from step to step.","Show only what the tracer recorded. No invented memory addresses or reference counts."],
+   done:"The shared list shows two arrows into one box. The linked list shows 3 boxes in a chain.",
+   trap:"If boxes jump around between steps, the eye loses them. A fixed position matters more than a clever layout."}
+ ]},
+ {name:"Explain and teach", why:"This is the part that makes your tool different from Python Tutor.", tasks:[
+  {id:"t11", t:"Highlight what changed",
+   todo:["Compare each step with the one before it.","Mark new and changed values in the picture, and show old and new, such as <code>acc: 3 to 6</code>."],
+   done:"In bubble sort, each swap lights up exactly the two cells that changed."},
+  {id:"t12", t:"Write one true sentence per step",
+   todo:["Use <code>ast</code> to find what kind of line it is.","Write rules for: assign, <code>+=</code>, if, while, for, call, return, error.","Keep all sentences in one file, so you can add Bangla later without touching the logic.","Add a special rule for shared objects: \"this also changes a, because a and b are the same list\"."],
+   done:"Every step in all 7 programs has a sentence. You read them all, and none is wrong. When no rule fits, it says only which line ran.",
+   trap:"Do not use an AI model here. A wrong sentence is worse than no sentence for a learner. Rules built on real values cannot invent facts."},
+  {id:"t13", t:"Add guess mode",
+   todo:["Before each step at an if, loop, call or return, ask: which line runs next?","The user clicks a line. Show right or wrong, with the sentence from task 12.","Show the score at the end."],
+   done:"In <code>fact(4)</code>, a wrong click shows the correct line and the reason."}
+ ]},
+ {name:"Prove it works", why:"A tool that only you have seen working is not finished.", tasks:[
+  {id:"t14", t:"Run the full test with Wi-Fi off",
+   todo:["Turn off Wi-Fi and restart the PC.","Start the tool and run all 7 programs."],
+   done:"All 7 work, and the browser Network tab shows no request to any other site."},
+  {id:"t15", t:"Put it on GitHub",
+   todo:["Write a short README: what it does, how to start it, what it cannot do.","Say clearly that it is not a security sandbox: run only code you trust.","Record a 30-second clip of the shared list and <code>fact(4)</code>."],
+   done:"One other person starts it on their own PC using only the README."},
+  {id:"t16", t:"Use it on five real problems",
+   todo:["Pick five data structure problems you are studying now.","Write down each moment when the tool annoyed you or did not help."],
+   done:"You have a list of real problems. If none of tasks 17 to 19 solves one of them, build what does."}
+ ]},
+ {name:"Version 2, after real use", later:true, why:"Start only when task 16 is done. These three have the best support from the 16 websites. Your own list from task 16 can replace any of them.", tasks:[
+  {id:"t17", t:"Show returned values, and calls still waiting",
+   todo:["When a call returns, keep its box for one more step with \"returned 6\".","Mark every box below the top one as \"waiting\"."],
+   done:"In <code>fact(4)</code>, at the deepest step 3 <code>fact</code> boxes say waiting. Then you see returned 1, 2, 6, 24."},
+  {id:"t18", t:"Draw lists with i and j pointers",
+   todo:["Use <code>ast</code> to find indexes in the code, such as <code>xs[j]</code> and <code>xs[j + 1]</code>.","Read the real values from the step, and draw small arrows with those names under the cells.","Draw a <code>deque</code> or a list used as a queue as a row, with front and back marked."],
+   trap:"I tested the first part: <code>ast</code> finds both <code>xs[j]</code> and <code>xs[j + 1]</code> in bubble sort. But <code>j</code> may not exist yet, or may be past the end. Then draw no arrow.",
+   read:"<a href=\"https://github.com/csvistool/visualization-tool/blob/HEAD/src/algo/BFS.js\">BFS.js in csvistool</a> for how a queue and visited items are placed. FreeBSD licence.",
+   done:"Bubble sort shows the j arrow moving. Binary search shows lo, hi and mid moving, with no wrong arrow at any step."},
+  {id:"t19", t:"Add an Ask why button",
+   todo:["Call a small local model through Ollama, only when the user clicks.","Send it the code line, the values before and after, and your own sentence from task 12.","Hide the answer if it uses a name or number that is not in that step."],
+   done:"With Wi-Fi off, it answers 10 test questions. You check each one by hand and write down how many are right. If fewer than 9 are right, do not ship it."}
+ ]}
+];
+
+const KEY = "codeviz-tasks-v1";
+let saved = {};
+try{ saved = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+const ALL = PHASES.flatMap(p=>p.tasks);
+
+function build(){
+  let n = 0;
+  $("list").innerHTML = PHASES.map((p,i)=>`<div class="phase${p.later?" later":""}" id="p${i}"><h3>${p.name}</h3><p>${p.why}</p>${p.tasks.map(t=>{ n++; return `
+    <div class="task" id="${t.id}"><div class="num">${n}</div><div class="tick"><input type="checkbox" id="c-${t.id}" aria-label="Done: ${t.t}"></div>
+    <details><summary><span>${t.t}</span></summary><div class="more">
+      <ul>${t.todo.map(x=>`<li>${x}</li>`).join("")}</ul>
+      ${t.code?`<pre><code>${t.code}</code></pre>`:""}
+      ${t.trap?`<div class="trap"><b>Watch out.</b> ${t.trap}</div>`:""}
+      ${t.read?`<div class="read"><b>Read after your own try.</b> ${t.read}</div>`:""}
+      <h4 class="ok">Done when</h4><p>${t.done}</p>
+    </div></details></div>`; }).join("")}</div>`).join("");
+  ALL.forEach(t=>{ const c=$("c-"+t.id); c.checked=!!saved[t.id];
+    c.onchange=()=>{ saved[t.id]=c.checked; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} mark(true); }; });
+}
+function mark(open){
+  const next = ALL.find(t=>!saved[t.id]);
+  ALL.forEach(t=>{ const el=$(t.id); el.classList.toggle("done",!!saved[t.id]); el.classList.toggle("now",t===next); });
+  if(open && next){ document.querySelectorAll(".task details").forEach(x=>x.open=false); $(next.id).querySelector("details").open=true; }
+  $("stack").innerHTML = PHASES.map((p,i)=>{ const k=p.tasks.filter(t=>saved[t.id]).length, all=p.tasks.length;
+    return `<a href="#p${i}" class="${p.tasks.includes(next)?"here":""} ${k===all?"full":""}"><b>${p.name}</b><span>${k===all?"Finished":k+" of "+all+" done"}</span></a>`; }).join("");
+}
+
+/* ---------- features ---------- */
+const F = [
+ ["Version 1: build all of these",[
+  ["Step player","Code on the left. Back, Next and a slider under it. Arrow keys work.","Python Tutor, Thonny"],
+  ["Next line marker","The line that runs next is yellow.","Python Tutor"],
+  ["Jump to a line (new)","Click a line number. The player goes to the next step where that line runs.","codevisualizer.app, Staying"],
+  ["Frames","One box per function call, with its names inside. Boxes open and close.","Python Tutor, Thonny"],
+  ["Objects and arrows","Lists as cells, dicts as rows, objects as cards. Arrows go from names to objects.","Python Tutor, memory_graph"],
+  ["What changed","The changed cell lights up, with old and new value.","snoop"],
+  ["Explanation","One plain sentence under the code, made from real values.","The gap in the tools checked so far: none does this offline for every step"],
+  ["Guess mode","The tool pauses and asks which line is next. You click a line.","Learning research, VisuAlgo quizzes"],
+  ["Print and input","An output panel, and an input box you fill before Run.","A weak point in Python Tutor"],
+  ["Safe stop","A message such as \"Stopped at 2,000 steps\". The steps stay on screen.","A common complaint about Python Tutor"],
+  ["Error bar","A red bar on the line that failed, with the error in plain words.","Common in debuggers"]]],
+ ["Version 2: the best three",[
+  ["Return badge","\"returned 6\" stays on the box before it closes. Other calls say \"waiting\".","Requested by Staying users"],
+  ["List view with pointers","Cells with i and j arrows under them. A queue is a row with front and back.","VisuAlgo, csvistool"],
+  ["Ask why button","A small local AI model answers one question, using the real step data.","Python Tutor AI chat"]]],
+ ["Later: only if your own use shows a need",[
+  ["Play button with speed","Steps run by themselves at 0.5x, 1x or 2x.","codevisualizer.app, Galles, csvistool"],
+  ["Recursion tree","Every call as a node, with its arguments and result.","invocation_tree"],
+  ["Hide and collapse","Click a name or object to hide it.","Python Tutor"],
+  ["Simple and real view","One switch: value inside the box, or arrow to the object.","Thonny"],
+  ["Guess a value","Type the next value of a variable, not only the next line.","LearnCodeVisually"],
+  ["Steps inside one line","<code>2 * (3 + 4)</code> becomes <code>2 * 7</code>, then <code>14</code>.","Thonny"],
+  ["Graph view","Switch between drawing, neighbour list and matrix.","csvistool"],
+  ["JavaScript, then Java","Same screen. A new tracer writes the same format.","Python Tutor"]]],
+ ["Do not build",[
+  ["Accounts, cloud, sharing","","Your tool is offline"],
+  ["AI text on every step","","Slow on a normal laptop, and it can teach wrong things"],
+  ["Flowcharts and call maps","","CodeFlovio and CodeVisualizer do this. It is a second picture to learn, and most of them do not show real values"],
+  ["Python inside the browser","","A big offline download, and input() is harder. Your local server is simpler"],
+  ["Video export, themes, 3D","","They look nice, but I found no evidence that they help learning"]]]
+];
+$("ftable").insertAdjacentHTML("beforeend", F.map(([g,rows])=>`<tr class="grp"><td colspan="3">${g}</td></tr>`+rows.map(r=> r[1]
+  ? `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`
+  : `<tr><td><b>${r[0]}</b></td><td colspan="2">${r[2]}</td></tr>`).join("")).join(""));
+
+drawDemo(); build(); mark(true);
+</script>
+</body>
+</html>
